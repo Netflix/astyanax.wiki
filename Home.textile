@@ -1,6 +1,6 @@
 Welcome to the astyanax wiki!  We're working on getting real documentation up.  In the meantime here is some sample code to help you get started.
 
-
+<pre><code>
 // Configuring and creating the client
 ConnectionPoolConfigurationImpl config 	= new ConnectionPoolConfigurationImpl("ClusterName", "KeyspaceName");
 
@@ -87,3 +87,4 @@ keyspace.prepareQuery(CF_SESSION_EVENTS)
       eventSerializer.makeEndpoint("sessionid1", Equality.LESS_THAN_EQUAL).toBytes(),
       false, 100)
   .execute();
+</code></pre>

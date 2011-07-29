@@ -13,6 +13,7 @@ config.setClock(new MillisecondsClock());
 Keyspace keyspace = new ThriftKeyspaceImpl(config);
 keyspace.start();
 
+// Define the structure (i.e. Key and Column serializers) for your column family.
 ColumnFamily<String, String> CF_STANDARD1 =
   new ColumnFamily<String, String>(
     "Standard1",   // Name

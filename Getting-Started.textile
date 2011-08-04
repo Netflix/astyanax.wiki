@@ -6,10 +6,6 @@ All configuration options are encapsulated in a single ConnectionPoolConfigurati
 ConnectionPoolConfigurationImpl config 	= new ConnectionPoolConfigurationImpl("ClusterName", "KeyspaceName");
 
 config.setSeeds("127.0.0.1:9160");
-config.setPort(9160);
-config.setSocketTimeout(30000);
-config.setMaxTimeoutWhenExhausted(30);
-config.setClock(new MillisecondsClock());
     	
 Keyspace keyspace = new ThriftKeyspaceImpl(config);
 keyspace.start();

@@ -1,7 +1,13 @@
-Welcome to the astyanax wiki!  We're working on getting real documentation up.  In the meantime here is some sample code to help you get started.
+h1. What is it?
+Astyanax is a Java Cassandra client library.  Astyanax was the son of Hector in Greek mythology.  As such, Astyanax is a refactoring of Hector into a cleaner abstraction for the connection manager and a simpler API.
+
+h1. Getting started
+
+h2. Initializing Astyanax
+
+All configuration operations are encapsulated into a single ConnectionPoolConfiguration interface.  As with many Astyanax components you can implement your own configuration logic (for example, one that binds with properties or beans).  A simple configuration is provided in ConnectionPoolConfigurationImpl.  Many defaults are provided out of the box but you must specify at least on seed in the format of command delimited host:port pairs.  
 
 <pre><code>
-// Configuring and creating the client
 ConnectionPoolConfigurationImpl config 	= new ConnectionPoolConfigurationImpl("ClusterName", "KeyspaceName");
 
 config.setSeeds("127.0.0.1:9160");
@@ -12,22 +18,33 @@ config.setClock(new MillisecondsClock());
     	
 Keyspace keyspace = new ThriftKeyspaceImpl(config);
 keyspace.start();
+</code></pre>
 
-// Define the structure (i.e. Key and Column serializers) for your column family.
-ColumnFamily<String, String> CF_STANDARD1 =
+h2. Define your column family structure
+
+Cassandra internally stores all keys, columns and values as byte arrays.  Just like Hector, Astyanax makes use of various serializers to convert to and from various basic and more complex data types.  To avoid having to specify serializers for every call you must first set up the column family definition.  This definition will most likely be a static final in your DAO or other higher level wrapper.  Notice that the definition is at the column family and not the keyspace level.  This allows you to have different key types for column families within the same key space.
+
+<pre><code>
+ColumnFamily<String, String> CF_USER_INFO =
   new ColumnFamily<String, String>(
-    "Standard1",   // Name
+    "Standard1",              // Column Family Name
     StringSerializer.get(),   // Key Serializer
     StringSerializer.get());  // Column Serializer
+</code></pre>
 
+h2.  Inserting data 
+
+Data may be inserted either one column at a time or in batches.  
+
+<pre><code>
 // Inserting data
 MutationBatch m = keyspace.prepareMutationBatch();
 
 m.withRow(CF_USER_INFO, "acct1234")
+  .putColumn("firstname", "john", null)
+  .putColumn("lastname", "smith", null)
   .putColumn("address", "555 Elm St", null)
-  .putColumn("age", 30, null)
-  .deleteColumn("car”)
-  .delete();
+  .putColumn("age", 30, null);
 
 m.withRow(CF_USER_STATS, “acct1234”)
   .incrementCounterColumn("loginCount", 1);
@@ -36,8 +53,15 @@ try {
   OperationResult<Void> result = m.execute();
 } catch (ConnectionException e) {
 }
+</code></pre>
 
-// Querying cassandra for an entire row
+h2.  Reading data from cassandra
+
+There are several ways to read data from cassandra.  A single Query interface is provided which lets you first specify the row level query followed by an optional column slice.  
+
+h3.  Reading a single row
+
+<pre><code>
 OperationResult<ColumnList<String>> result =
   ks.prepareQuery(CF_USER_INFO, keyName)
     .getKey(“Key1”).
@@ -54,7 +78,11 @@ for (Column<String> c : result.getResult()) {
   System.out.println(c.getName());
 }
 
-// Querying cassandra for a set of non-contiguous rows
+</code></pre>
+
+h3. Reading a set of non-contiguous rows
+
+<pre><code>
 OperationResult<Rows<String, String>> result =
   ks.prepareQuery(CF_STANDARD1)
     .getKeySlice(“Key1”, “Key2”, “Key3”)
@@ -68,6 +96,11 @@ for (Row<String, String> row : result.getResult()) {
   }
 }
 
+</code></pre>
+
+h2.  Composite columns
+
+<pre><code>
 // Annotated composite class
 Class SessionEvent{
   @Component String   sessiondId;
@@ -89,3 +122,4 @@ keyspace.prepareQuery(CF_SESSION_EVENTS)
       false, 100)
   .execute();
 </code></pre>
+

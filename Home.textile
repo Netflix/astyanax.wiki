@@ -2,4 +2,6 @@ Astyanax is a Java Cassandra client library.  Astyanax was the son of Hector in 
 
 "Getting Started":https://github.com/Netflix/astyanax/wiki/Getting-Started
 "Connection Pool":https://github.com/Netflix/astyanax/wiki/Connection-Pool
+"Monitoring"::https://github.com/Netflix/astyanax/wiki/Monitoring
+"Configuration":https://github.com/Netflix/astyanax/wiki/Configuration
 "FAQ":https://github.com/Netflix/astyanax/wiki/FAQ

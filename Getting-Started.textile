@@ -186,3 +186,6 @@ keyspace.prepareQuery(CF_STANDARD1)
     });
 </code></pre>
 
+h2. Range Builder
+
+The range builder simplifies specifying the start and end columns for a column range query.  

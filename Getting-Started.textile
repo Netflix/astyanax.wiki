@@ -12,7 +12,7 @@ keyspace.start();
 
 h2. Define your column family structure
 
-Cassandra internally stores all keys, columns and values as byte arrays.  Just like Hector, Astyanax makes use of various serializers to convert to and from various basic and more complex data types.  To avoid having to specify serializers for every call you must first set up the column family definition.  This definition will most likely be a static final in your DAO or other higher level wrapper.  Notice that the definition is at the column family and not the keyspace level.  This allows you to have different key types for column families within the same key space.
+Cassandra internally stores all keys, columns and values as byte arrays.  Astyanax makes use of serializers to convert to and from various primitives and more complex data types.  To avoid having to specify serializers for every call you must first set up the column family definition.  This definition will most likely be a static final in your DAO or other higher level wrapper.  Notice that the definition is at the column family and not the keyspace level.  This allows you to have different key types for column families within the same keyspace.
 
 <pre><code>
 ColumnFamily<String, String> CF_USER_INFO =
@@ -47,7 +47,7 @@ try {
 
 h2.  Reading data from cassandra
 
-There are several ways to read data from cassandra.  A single Query interface is provided which lets you first specify the row level query followed by an optional column slice.  
+The Astyanax queries begin with a single interface and guide you through the possible query options in a natural flow starting with different key queries (single, slice, range) followed by column level qualifiers.  Once the query is complete you many call several different execute() methods which provide different internal implementations for parallelizing the query execution on the client.  Each query will return the proper level of information (Rows, Row, ColumnList, Column, Count) with the appropriate types derived from the ColumnFamily definition object.
 
 h3.  Reading a single row
 
@@ -76,7 +76,7 @@ h3. Reading a set of non-contiguous rows
 OperationResult<Rows<String, String>> result =
   ks.prepareQuery(CF_STANDARD1)
     .getKeySlice(“Key1”, “Key2”, “Key3”)
-       .execute();
+    .execute();
 
 // Iterate rows and their columns 
 for (Row<String, String> row : result.getResult()) {
@@ -90,11 +90,13 @@ for (Row<String, String> row : result.getResult()) {
 
 h2.  Composite columns
 
+Astyanax provides a simple annotation based definition for composite columns. The ordinal annotation attribute is necessary to guarantee the order in which the composite components are serialized.
+
 <pre><code>
 // Annotated composite class
 Class SessionEvent{
-  @Component String   sessiondId;
-  @Component TimeUUID timestamp;
+  @Component(ordinal=0) String   sessiondId;
+  @Component(ordinal=1) TimeUUID timestamp;
 }
 
 static AnnotatedCompositeSerializer<SessionEvent> eventSerializer
@@ -103,12 +105,84 @@ static ColumnFamily<String, SessionEvent> CF_SESSION_EVENTS
   = new ColumnFamily<String, SessionEvent>(”SessionEvents", 
     StringSerializer.get(), eventSerializer);
 
-// Querying cassandra for an entire row
+// Querying cassandra for all columns of row key "SomeSessionId" starting with 
 keyspace.prepareQuery(CF_SESSION_EVENTS)
-  .getKey(”SomeSessionId")
+  .getKey(”SomeUserName")
   .withColumnRange(
       eventSerializer.makeEndpoint(“sessionid1", Equality.EQUAL).toBytes(),
       eventSerializer.makeEndpoint("sessionid1", Equality.LESS_THAN_EQUAL).toBytes(),
       false, 100)
   .execute();
 </code></pre>
+
+h2.  Pagination
+
+Pagination is done transparently by calling setIsPaginating() where appropriate.  It is possible to paginate key ranges (all using the same non paginating column slice), index queries and columns of a single row.  Astyanax handles all of the internal details of how to determine the next rowkey or column name without returning duplicates to the caller.  
+
+<pre><code>
+String column = "";
+ColumnList<String> columns;
+try {
+	RowQuery<String, String> query = keyspace
+		.prepareQuery(CF_STANDARD1)
+		.getKey("TheRowKey")
+		.setIsPaginating()
+		.withColumnRange(new RangeBuilder().setStart(column).setMaxSize(10).build());
+	
+	while (!(columns = query.execute().getResult()).isEmpty()) {
+		for (Column<String> c : columns) {
+			LOG.info(c.getName());
+		}
+	}
+} catch (ConnectionException e) {
+}
+</code></pre>
+
+h2.  Iterate through the entire keyspace
+
+This is arguably a very bad use case of cassandra but one that is very useful for column families that store a small number of rows.  Astyanax provides to methods for executing this query.  The first wraps the iterator interface and transparently queries cassandra when .next() is called.  The second queries each token range from a separate thread and returns the rows via a callback interface.  
+
+<pre><code>
+try {
+    OperationResult<Rows<String, String>> rows = keyspace.prepareQuery(CF_STANDARD1)
+	.getAllRows()
+	.setRowLimit(100)  // This is the page size
+	.withColumnRange(new RangeBuilder().setMaxSize(10).build())
+	.setExceptionCallback(new ExceptionCallback() {
+            @Override
+            public boolean onException(ConnectionException e) {
+            	Assert.fail(e.getMessage());
+                return true;
+            }
+	})
+	.execute();
+    for (Row<String, String> row : rows.getResult()) {
+        LOG.info("ROW: " + row.getKey() + " " + row.getColumns().size());
+    }
+} catch (ConnectionException e) {
+    Assert.fail();
+}
+</code></pre>
+
+The ExceptionCallback is necessary since the Iterator cannot throw checked exception.  The callback gives the caller the opportunity to force Astyanax to retry the query.
+
+<code><pre>
+keyspace.prepareQuery(CF_STANDARD1)
+    .getAllRows()
+    .setRowLimit(100)  // This is the page size
+    .setRepeatLastToken(false)
+    .withColumnRange(new RangeBuilder().setMaxSize(2).build())
+    .executeWithCallback(new RowCallback<String, String>() {
+        @Override
+        public void success(Rows<String, String> rows) {
+            for (Row<String, String> row : rows) {
+                System.out.println("ROW: " + row.getKey() + " " + row.getColumns().size());
+            }
+        }
+        @Override
+        public boolean failure(ConnectionException e) {
+            return false;
+        }
+    });
+</code></pre>
+

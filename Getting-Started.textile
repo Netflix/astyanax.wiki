@@ -123,17 +123,17 @@ Pagination is done transparently by calling setIsPaginating() where appropriate.
 String column = "";
 ColumnList<String> columns;
 try {
-	RowQuery<String, String> query = keyspace
-		.prepareQuery(CF_STANDARD1)
-		.getKey("TheRowKey")
-		.setIsPaginating()
-		.withColumnRange(new RangeBuilder().setStart(column).setMaxSize(10).build());
+    RowQuery<String, String> query = keyspace
+        .prepareQuery(CF_STANDARD1)
+        .getKey("TheRowKey")
+        .setIsPaginating()
+        .withColumnRange(new RangeBuilder().setStart(column).setMaxSize(10).build());
 	
-	while (!(columns = query.execute().getResult()).isEmpty()) {
-		for (Column<String> c : columns) {
-			LOG.info(c.getName());
-		}
-	}
+    while (!(columns = query.execute().getResult()).isEmpty()) {
+        for (Column<String> c : columns) {
+            System.out.println.info(c.getName());
+        }
+    }
 } catch (ConnectionException e) {
 }
 </code></pre>

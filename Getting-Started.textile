@@ -1,10 +1,9 @@
 h2. Initializing Astyanax
 
-All configuration options are encapsulated in a single ConnectionPoolConfiguration interface.  As with many Astyanax components you can implement your own configuration logic (for example, one that binds with properties or beans).  A simple configuration is provided in ConnectionPoolConfigurationImpl.  Many defaults are provided out of the box but you must specify at least on seed in the format of command delimited host:port pairs.  
+All configuration options are encapsulated in a single ConnectionPoolConfiguration interface.  As with many Astyanax components you can implement your own configuration logic (for example, one that binds with properties or beans).  A simple configuration is provided in ConnectionPoolConfigurationImpl.  Many defaults are provided out of the box but you must specify at least on seed in the format of comma delimited list of <host>:<port> pairs.  
 
 <pre><code>
 ConnectionPoolConfigurationImpl config 	= new ConnectionPoolConfigurationImpl("ClusterName", "KeyspaceName");
-
 config.setSeeds("127.0.0.1:9160");
     	
 Keyspace keyspace = new ThriftKeyspaceImpl(config);

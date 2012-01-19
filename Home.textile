@@ -1,7 +1,9 @@
 Astyanax is a Java Cassandra client library.  Astyanax was the son of Hector in Greek mythology.  As such, Astyanax is a refactoring of Hector into a cleaner abstraction for the connection manager and a simpler API.
 
 "Getting Started":https://github.com/Netflix/astyanax/wiki/Getting-Started
+"Configuration":https://github.com/Netflix/astyanax/wiki/Configuration
 "Connection Pool":https://github.com/Netflix/astyanax/wiki/Connection-Pool
 "Monitoring"::https://github.com/Netflix/astyanax/wiki/Monitoring
-"Configuration":https://github.com/Netflix/astyanax/wiki/Configuration
+"Entity Mapping Layer"::https://github.com/Netflix/astyanax/wiki/EntityMapping
+"Utilities"::https://github.com/Netflix/astyanax/wiki/Utilities
 "FAQ":https://github.com/Netflix/astyanax/wiki/FAQ

@@ -166,7 +166,7 @@ try {
 
 The ExceptionCallback is necessary since the Iterator cannot throw checked exception.  The callback gives the caller the opportunity to force Astyanax to retry the query.
 
-<code><pre>
+<pre><code>
 keyspace.prepareQuery(CF_STANDARD1)
     .getAllRows()
     .setRowLimit(100)  // This is the page size

@@ -41,7 +41,7 @@ m.withRow(CF_USER_INFO, "acct1234")
   .putColumn("address", "555 Elm St", null)
   .putColumn("age", 30, null);
 
-m.withRow(CF_USER_STATS, “acct1234”)
+m.withRow(CF_USER_STATS, "acct1234")
   .incrementCounterColumn("loginCount", 1);
 
 try {
@@ -80,7 +80,7 @@ h3. Reading a set of non-contiguous rows
 ```java
 OperationResult<Rows<String, String>> result =
   ks.prepareQuery(CF_STANDARD1)
-    .getKeySlice(“Key1”, “Key2”, “Key3”)
+    .getKeySlice("Key1", "Key2", "Key3")
     .execute();
 
 // Iterate rows and their columns 
@@ -107,7 +107,7 @@ Class SessionEvent{
 static AnnotatedCompositeSerializer<SessionEvent> eventSerializer
       = new AnnotatedCompositeSerializer<SessionEvent>(SessionEvent.class);
 static ColumnFamily<String, SessionEvent> CF_SESSION_EVENTS
-  = new ColumnFamily<String, SessionEvent>(”SessionEvents", 
+  = new ColumnFamily<String, SessionEvent>("SessionEvents", 
     StringSerializer.get(), eventSerializer);
 
 // Querying cassandra for all columns of row key "SomeSessionId" starting with 

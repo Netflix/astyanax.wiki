@@ -2,13 +2,13 @@ h2. Initializing Astyanax
 
 All configuration options are encapsulated in a single ConnectionPoolConfiguration interface.  As with many Astyanax components you can implement your own configuration logic (for example, one that binds with properties or beans).  A simple configuration is provided in ConnectionPoolConfigurationImpl.  Many defaults are provided out of the box but you must specify at least on seed in the format of comma delimited list of "host:port" pairs.  
 
-'''java
+```java
 ConnectionPoolConfigurationImpl config 	= new ConnectionPoolConfigurationImpl("ClusterName", "KeyspaceName");
 config.setSeeds("127.0.0.1:9160");
     	
 Keyspace keyspace = new ThriftKeyspaceImpl(config);
 keyspace.start();
-'''
+```
 h2. Define your column family structure
 
 Cassandra internally stores all keys, columns and values as byte arrays.  Astyanax makes use of serializers to convert to and from various primitives and more complex data types.  To avoid having to specify serializers for every call you must first set up the column family definition.  This definition will most likely be a static final in your DAO or other higher level wrapper.  Notice that the definition is at the column family and not the keyspace level.  This allows you to have different key types for column families within the same keyspace.

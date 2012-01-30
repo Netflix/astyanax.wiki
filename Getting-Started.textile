@@ -1,14 +1,18 @@
 h2. Initializing Astyanax
 
-All configuration options are encapsulated in a single ConnectionPoolConfiguration interface.  As with many Astyanax components you can implement your own configuration logic (for example, one that binds with properties or beans).  A simple configuration is provided in ConnectionPoolConfigurationImpl.  Many defaults are provided out of the box but you must specify at least on seed in the format of comma delimited list of "host:port" pairs.  
+To start using Astyanax you must first create a context that captures the connection pool, API and monitoring for you cassandra client.  Default implementations for these components are provided but you can provide your own.  Configuration and monitoring are some of the components that you will most likely want to implement to bind to your company's specific implementations.  
 
 ```java
-ConnectionPoolConfigurationImpl config =
-    new ConnectionPoolConfigurationImpl("ClusterName", "KeyspaceName");
-config.setSeeds("127.0.0.1:9160");
-    	
-Keyspace keyspace = new ThriftKeyspaceImpl(config);
-keyspace.start();
+AstyanaxContext<Keyspace> keyspace = new AstyanaxContext.Builder()
+	.forCluster("ClusterName")
+	.forKeyspace("KeyspaceName")
+	.withAstyanaxConfiguration(new AstyanaxConfigurationImpl())
+	.withConnectionPoolConfiguration(new ConnectionPoolConfigurationImpl("MyConnectionPool")
+		.setPort(MockConstants.PORT)
+		.setMaxConnsPerHost(1)
+	)
+    	.withConnectionPoolMonitor(new CountingConnectionPoolMonitor())
+	.buildKeyspace(ThriftFamilyFactory.getInstance());
 ```
 
 h2. Define your column family structure
@@ -25,7 +29,7 @@ ColumnFamily<String, String> CF_USER_INFO =
 
 h2.  Inserting data 
 
-Data may be inserted either one column at a time or in batches.  
+Data may be inserted either one column at a time or in batches.  You may combine updates to multiple column families in the same keyspace into a single batch.  
 
 ```java
 // Inserting data
@@ -48,7 +52,7 @@ try {
 
 h2.  Reading data from cassandra
 
-The Astyanax queries begin with a single interface and guide you through the possible query options in a natural flow starting with different key queries (single, slice, range) followed by column level qualifiers.  Once the query is complete you many call several different execute() methods which provide different internal implementations for parallelizing the query execution on the client.  Each query will return the proper level of information (Rows, Row, ColumnList, Column, Count) with the appropriate types derived from the ColumnFamily definition object.
+Astyanax queries begin with a single interface and guide you through the possible query options in a natural flow starting with different key queries (single, slice, range) followed by column level qualifiers.  Once the query is ready you many call several different execute() methods which provide different internal implementations for parallelizing the query execution on the client.  Each query will return the proper level of information (Rows, Row, ColumnList, Column, Count) with the appropriate types derived from the ColumnFamily definition object.
 
 h3.  Reading a single row
 
@@ -118,17 +122,16 @@ keyspace.prepareQuery(CF_SESSION_EVENTS)
 
 h2.  Pagination
 
-Pagination is done transparently by calling setIsPaginating() where appropriate.  It is possible to paginate key ranges (all using the same non paginating column slice), index queries and columns of a single row.  Astyanax handles all of the internal details of how to determine the next rowkey or column name without returning duplicates to the caller.  
+Pagination is done transparently by calling autoPaginate(true) where appropriate.  It is possible to paginate key ranges (all using the same non paginating column slice), index queries and columns of a single row.  Astyanax handles all of the internal details of how to determine the next rowkey or column name without returning duplicates to the caller.  
 
 ```java
-String column = "";
 ColumnList<String> columns;
 try {
     RowQuery<String, String> query = keyspace
         .prepareQuery(CF_STANDARD1)
         .getKey("TheRowKey")
-        .setIsPaginating()
-        .withColumnRange(new RangeBuilder().setStart(column).setMaxSize(10).build());
+        .autoPaginate(true)
+        .withColumnRange(new RangeBuilder().setLimit(10).build());
 	
     while (!(columns = query.execute().getResult()).isEmpty()) {
         for (Column<String> c : columns) {
@@ -141,7 +144,7 @@ try {
 
 h2.  Iterate through the entire keyspace
 
-This is arguably a very bad use case of cassandra but one that is very useful for column families that store a small number of rows.  Astyanax provides to methods for executing this query.  The first wraps the iterator interface and transparently queries cassandra when .next() is called.  The second queries each token range from a separate thread and returns the rows via a callback interface.  
+This is arguably a very bad use case of cassandra but one that is very useful for column families that store a small number of rows.  Astyanax provides two methods for executing this type of query.  The first, wraps the iterator interface and transparently queries cassandra when .next() is called.  The second queries each token range from a separate thread and returns the rows via a callback interface.  
 
 ```java
 try {
@@ -165,7 +168,7 @@ try {
 }
 ```
 
-The ExceptionCallback is necessary since the Iterator cannot throw checked exception.  The callback gives the caller the opportunity to force Astyanax to retry the query.
+The ExceptionCallback is necessary since the Iterator cannot throw a checked exception.  The callback gives the caller the opportunity to force Astyanax to retry the query.
 
 ```java
 keyspace.prepareQuery(CF_STANDARD1)

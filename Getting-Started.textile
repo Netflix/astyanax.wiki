@@ -112,7 +112,7 @@ static ColumnFamily<String, SessionEvent> CF_SESSION_EVENTS
 
 // Querying cassandra for all columns of row key "SomeSessionId" starting with 
 keyspace.prepareQuery(CF_SESSION_EVENTS)
-  .getKey(”SomeUserName")
+  .getKey("SomeUserName")
   .withColumnRange(
       eventSerializer.makeEndpoint(“sessionid1", Equality.EQUAL).toBytes(),
       eventSerializer.makeEndpoint("sessionid1", Equality.LESS_THAN_EQUAL).toBytes(),
@@ -175,7 +175,7 @@ keyspace.prepareQuery(CF_STANDARD1)
     .getAllRows()
     .setRowLimit(100)  // This is the page size
     .setRepeatLastToken(false)
-    .withColumnRange(new RangeBuilder().setMaxSize(2).build())
+    .withColumnRange(new RangeBuilder().setLimit(2).build())
     .executeWithCallback(new RowCallback<String, String>() {
         @Override
         public void success(Rows<String, String> rows) {

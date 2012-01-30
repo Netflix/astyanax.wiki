@@ -183,9 +183,9 @@ Use this type of column slice when you have fixed column names.
 
 ```java
 OperationResult<ColumnList<String>> r = keyspace.prepareQuery(CF_STANDARD1)
-    .getKey(rowKey)
-    .withColumnSlice("First", "Last", "Age")
-    .execute();
+    .getKey(rowKey)
+    .withColumnSlice("First", "Last", "Age")
+    .execute();
 ```
 
 h2. Counter columns

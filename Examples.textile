@@ -1,6 +1,6 @@
 h2. Inserting data into Cassandra
 
-Data is modified can be modified as a single column mutation or a batch of column mutations.
+Simple column update
 
 ```java
 keyspace.prepareColumnMutation(CF_STANDARD1, rowKey, "Column1")
@@ -8,6 +8,7 @@ keyspace.prepareColumnMutation(CF_STANDARD1, rowKey, "Column1")
     .execute();
 ```
 
+Batch mutation
 ```java
 MutationBatch m = keyspace.prepareMutationBatch();
 
@@ -39,7 +40,7 @@ MutationBatch m = keyspace.prepareMutationBatch();
 
 // Deleting a standard column
 m.withRow(CF_STANDARD1, rowKey)
-    .deleteColum("Column1”);
+    .deleteColum("Column1");
 
 // Deleting an entire row
 m.withRow(CF_STANDARD1, rowKey2)
@@ -137,7 +138,7 @@ h3. Query columns with prefix
 
 Let's assume you have data that looks like this,
 ```java
-CF_STANDARD1 {
+CF_STANDARD1 {
     "Prefixes" : {
         "Prefix1_a" = 1,
 	"Prefix1_b" = 2, 
@@ -151,7 +152,7 @@ To get a slice of columns that start with "Prefix1", perform the following query
 ```java
 OperationResult<ColumnList<String>> r = keyspace.prepareQuery(CF_STANDARD1)
     .getKey("Prefixes")
-    .withColumnRange(new RangeBuilder().setStart("Prefix1_\u00000").setEnd("Prefix1_\uffff").setMaxSize(Integer.MAX_VALUE).build())
+    .withColumnRange(new RangeBuilder().setStart("Prefix1_\u00000").setEnd("Prefix1_\uffff").setLimit(Integer.MAX_VALUE).build())
     .execute();
 ```
 
@@ -169,7 +170,7 @@ h3. Query for last N columns
 ```java
 OperationResult<ColumnList<String>> r = keyspace.prepareQuery(CF_STANDARD1)
     .getKey(rowKey)
-    .withColumnRange(new RangeBuilder().setReversed().setMaxSize(5).build())
+    .withColumnRange(new RangeBuilder().setReversed().setLimit(5).build())
     .execute();
 ```
 

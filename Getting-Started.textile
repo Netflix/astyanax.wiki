@@ -114,7 +114,7 @@ static ColumnFamily<String, SessionEvent> CF_SESSION_EVENTS
 keyspace.prepareQuery(CF_SESSION_EVENTS)
   .getKey("SomeUserName")
   .withColumnRange(
-      eventSerializer.makeEndpoint(“sessionid1", Equality.EQUAL).toBytes(),
+      eventSerializer.makeEndpoint("sessionid1", Equality.EQUAL).toBytes(),
       eventSerializer.makeEndpoint("sessionid1", Equality.LESS_THAN_EQUAL).toBytes(),
       false, 100)
   .execute();

@@ -1,7 +1,7 @@
-"Getting Started":wiki/Getting-Started
-"Configuration":wiki/Configuration
-"Connection Pool":wiki/Connection-Pool
-"Monitoring":wiki/Monitoring
-"Entity Mapping Layer":wiki/EntityMapping
-"Utilities":wiki/Utilities
+"Getting Started":Getting-Started
+"Configuration":Configuration
+"Connection Pool":Connection-Pool
+"Monitoring":Monitoring
+"Entity Mapping Layer":EntityMapping
+"Utilities":Utilities
 "FAQ":wiki/FAQ

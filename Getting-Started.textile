@@ -59,7 +59,7 @@ h3.  Reading a single row
 ```java
 OperationResult<ColumnList<String>> result =
   ks.prepareQuery(CF_USER_INFO, keyName)
-    .getKey(“Key1”).
+    .getKey("Key1").
     .execute();
 ColumnList<String> columns = result.getResult();
 

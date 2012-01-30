@@ -139,9 +139,9 @@ h3. Query columns with prefix
 Let's assume you have data that looks like this,
 ```java
 CF_STANDARD1 {
-    "Prefixes" : {
+    "Prefixes" : {
         "Prefix1_a" = 1,
-	"Prefix1_b" = 2, 
+        "Prefix1_b" = 2,
         "Prefix2_a" = 3,
     }
 }

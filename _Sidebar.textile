@@ -1,7 +1,7 @@
 "Getting Started":/Netflix/astyanax/wiki/Getting-Started
-"Configuration":/wiki/Configuration
-"Connection Pool":/wiki/Connection-Pool
-"Monitoring":/wiki/Monitoring
-"Entity Mapping Layer":/wiki/EntityMapping
-"Utilities":/wiki/Utilities
-"FAQ":/wiki/FAQ
+"Configuration":/Netflix/astyanax/wiki/Configuration
+"Connection Pool":/Netflix/astyanax/wiki/Connection-Pool
+"Monitoring":/Netflix/astyanax/wiki/Monitoring
+"Entity Mapping Layer":/Netflix/astyanax/wiki/EntityMapping
+"Utilities":/Netflix/astyanax/wiki/Utilities
+"FAQ":/Netflix/astyanax/wiki/FAQ

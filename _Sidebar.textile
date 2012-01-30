@@ -1,4 +1,4 @@
-"Getting Started":/wiki/Getting-Started
+"Getting Started":/Netflix/astyanax/wiki/Getting-Started
 "Configuration":/wiki/Configuration
 "Connection Pool":/wiki/Connection-Pool
 "Monitoring":/wiki/Monitoring

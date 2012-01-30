@@ -138,11 +138,11 @@ h3. Query columns with prefix
 
 Let's assume you have data that looks like this,
 ```java
-CF_STANDARD1 {
-    "Prefixes" : {
-        "Prefix1_a" = 1,
-        "Prefix1_b" = 2,
-        "Prefix2_a" = 3,
+CF_STANDARD1:{
+    "Prefixes":{
+        "Prefix1_a":1,
+        "Prefix1_b":2,
+        "Prefix2_a":3,
     }
 }
 ```
@@ -150,10 +150,13 @@ CF_STANDARD1 {
 To get a slice of columns that start with "Prefix1", perform the following query
 
 ```java
-OperationResult<ColumnList<String>> r = keyspace.prepareQuery(CF_STANDARD1)
-    .getKey("Prefixes")
-    .withColumnRange(new RangeBuilder().setStart("Prefix1_\u00000").setEnd("Prefix1_\uffff").setLimit(Integer.MAX_VALUE).build())
-    .execute();
+OperationResult<ColumnList<String>> r = keyspace.prepareQuery(CF_STANDARD1)
+    .getKey("Prefixes")
+    .withColumnRange(new RangeBuilder()
+        .setStart("Prefix1_\u00000")
+        .setEnd("Prefix1_\uffff")
+        .setLimit(Integer.MAX_VALUE).build())
+    .execute();
 ```
 
 h3. Query for first 5 columns
@@ -169,9 +172,9 @@ h3. Query for last N columns
 
 ```java
 OperationResult<ColumnList<String>> r = keyspace.prepareQuery(CF_STANDARD1)
-    .getKey(rowKey)
+    .getKey(rowKey)
     .withColumnRange(new RangeBuilder().setReversed().setLimit(5).build())
-    .execute();
+    .execute();
 ```
 
 h3. Query for specific column names
@@ -264,58 +267,19 @@ The PrefixedSerializer is useful when you want to store keys or column names fro
 
 The following example shows how to store keys from different domains in the same column family. &nbsp;To do this you actually need to create a separate ColumnFamily definition for each prefix. &nbsp;Note that prefixes must all have the same data type but that the other serializer may be different. &nbsp;This is not the case with column names since column names are sorted. &nbsp;Using different c. &nbsp;For column names it is better to use the CompositeSerializer (coming soon to Astyanax).
 ```java
-ColumnFamily<String, String> cfPrefix1 = new ColumnFamily<String, String>("Standard1", 
+ColumnFamily<String, String> cfPrefix1 = new ColumnFamily<String, String>("Standard1",
     new PrefixedSerializer<String, String>("Prefix1_", StringSerializer.get(), StringSerializer.get()),
     StringSerializer.get(),
     ColumnType.STANDARD);
-ColumnFamily<String, String> cfPrefix2 = new ColumnFamily<String, String>("Standard1", 
+ColumnFamily<String, String> cfPrefix2 = new ColumnFamily<String, String>("Standard1",
     new PrefixedSerializer<String, String>("Prefix2_", StringSerializer.get(), StringSerializer.get()),
     StringSerializer.get(),
     ColumnType.STANDARD);
 MutationBatch m = keyspace.prepareMutationBatch();
   m.withRow(cfPrefix1, "A")	// This key is actually "Prefix1_A"
-    .putColumn("Column1", "Value1", null);
+    .putColumn("Column1", "Value1", null);
   m.withRow(cfPrefix2, "A")	// This key is actually "Prefix2_A"
-    .putColumn("Column1", "Value2", null);
-```
-
-h2. How to store java objects as values
-
-All data in Cassandra is stored as byte\[\]. &nbsp;Astyanax provides a 'raw' interface to store byte\[\] or ByteBuffer directly. &nbsp;To serialize a class you must directly call the appropriate serializer. &nbsp;Several serializers have been provided in the com.netflix.astyanax.serializers package.
-
-```java
-// Class being serialized
-class UserInfo implements Serializable {
-    private static final long serialVersionUID = 6366200973810770033L;
-    private String firstName;
-    private String lastName;
-    public UserInfo() {
-    }
-    public void setFirstName(String firstName) {
-         this.firstName = firstName;
-    }
-    public String getFirstName() {
-         return this.firstName;
-    }
-    public void setLastName(String lastName) {
-         this.lastName = lastName;
-    }
-    public String getLastName() {
-         return this.lastName;
-   }
-}
-
-// To store the data
-ByteBuffer bb = ObjectSerializer.get().toByteBuffer(smo);
-   keyspace.prepareColumnMutation(CF_STANDARD1, "Key_SerializeTest", "Column1")
-     .putValue(bb, null)
-     .execute();
-
-// To read back the data
-UserInfo smo2 = (UserInfo) keyspace.prepareQuery(CF_STANDARD1)
-     .getKey("Key_SerializeTest")
-     .getColumn("Column1")
-     .execute().getResult().getValue(ObjectSerializer.get());
+    .putColumn("Column1", "Value2", null);
 ```
 
 h2. Iterate all rows in a column family
@@ -351,10 +315,10 @@ for (Row<String, String> row : rows.getResult()) {
 If you just want to get the keys then simply add a column slice with size 0
 
 ```java
-OperationResult<Rows<String, String> result = 
+OperationResult<Rows<String, String> result =
 keyspace.prepareQuery(CF_STANDARD1)
   .getAllRows()
-  .withColumnRange(new RangeBuilder().limit(0).build())  // RangeBuilder will be available in version 1.13
+  .withColumnRange(new RangeBuilder().setLimit(0).build())  // RangeBuilder will be available in version 1.13
   .execute();
 ```
 

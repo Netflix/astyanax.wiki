@@ -1,3 +1,7 @@
-# How do I customize the consistency level per query?
+h2. How do I customize the consistency level per query?
 
 After calling prepareQuery or prepareMutation call setConsistencyLevel(...) with your desired consistency level
+
+h2.  Where are your unit tests
+
+They exist and are in the process of moving from our internal repository to github

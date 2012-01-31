@@ -10,6 +10,7 @@ AstyanaxContext<Keyspace> keyspace = new AstyanaxContext.Builder()
 	.withConnectionPoolConfiguration(new ConnectionPoolConfigurationImpl("MyConnectionPool")
 		.setPort(MockConstants.PORT)
 		.setMaxConnsPerHost(1)
+		.setSeeds("127.0.0.1:9160")
 	)
     	.withConnectionPoolMonitor(new CountingConnectionPoolMonitor())
 	.buildKeyspace(ThriftFamilyFactory.getInstance());

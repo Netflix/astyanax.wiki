@@ -4,16 +4,17 @@ To start using Astyanax you must first create a context that captures the connec
 
 ```java
 AstyanaxContext<Keyspace> keyspace = new AstyanaxContext.Builder()
-	.forCluster("ClusterName")
-	.forKeyspace("KeyspaceName")
-	.withAstyanaxConfiguration(new AstyanaxConfigurationImpl())
-	.withConnectionPoolConfiguration(new ConnectionPoolConfigurationImpl("MyConnectionPool")
-		.setPort(MockConstants.PORT)
-		.setMaxConnsPerHost(1)
-		.setSeeds("127.0.0.1:9160")
-	)
-    	.withConnectionPoolMonitor(new CountingConnectionPoolMonitor())
-	.buildKeyspace(ThriftFamilyFactory.getInstance());
+    .forCluster("ClusterName")
+    .forKeyspace("KeyspaceName")
+    .withAstyanaxConfiguration(new AstyanaxConfigurationImpl()      
+        .setDiscoveryType(NodeDiscoveryType.NONE)
+    .withConnectionPoolConfiguration(new ConnectionPoolConfigurationImpl("MyConnectionPool")
+        .setPort(MockConstants.PORT)
+        .setMaxConnsPerHost(1)
+        .setSeeds("127.0.0.1:9160")
+    )
+    .withConnectionPoolMonitor(new CountingConnectionPoolMonitor())
+    .buildKeyspace(ThriftFamilyFactory.getInstance());
 ```
 
 h2. Define your column family structure

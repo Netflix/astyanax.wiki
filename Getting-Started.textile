@@ -3,7 +3,7 @@ h2. Initializing Astyanax
 To start using Astyanax you must first create a context that captures the connection pool, API and monitoring for you cassandra client.  Default implementations for these components are provided but you can provide your own.  Configuration and monitoring are some of the components that you will most likely want to implement to bind to your company's specific implementations.  
 
 ```java
-AstyanaxContext<Keyspace> keyspace = new AstyanaxContext.Builder()
+AstyanaxContext<Keyspace> context = new AstyanaxContext.Builder()
     .forCluster("ClusterName")
     .forKeyspace("KeyspaceName")
     .withAstyanaxConfiguration(new AstyanaxConfigurationImpl()      
@@ -18,6 +18,7 @@ AstyanaxContext<Keyspace> keyspace = new AstyanaxContext.Builder()
     .buildKeyspace(ThriftFamilyFactory.getInstance());
 
 keyspace.start();
+Keyspace keyspace = context.getEntity();
 ```
 
 h2. Define your column family structure

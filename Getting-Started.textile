@@ -17,7 +17,7 @@ AstyanaxContext<Keyspace> context = new AstyanaxContext.Builder()
     .withConnectionPoolMonitor(new CountingConnectionPoolMonitor())
     .buildKeyspace(ThriftFamilyFactory.getInstance());
 
-keyspace.start();
+context.start();
 Keyspace keyspace = context.getEntity();
 ```
 

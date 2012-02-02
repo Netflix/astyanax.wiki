@@ -17,7 +17,7 @@ AstyanaxContext<Keyspace> keyspace = new AstyanaxContext.Builder()
     .withConnectionPoolMonitor(new CountingConnectionPoolMonitor())
     .buildKeyspace(ThriftFamilyFactory.getInstance());
 
-keyspace.getEntity().start();
+keyspace.start();
 ```
 
 h2. Define your column family structure

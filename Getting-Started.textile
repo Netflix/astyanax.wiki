@@ -58,7 +58,7 @@ try {
 
 h2.  Reading data from cassandra
 
-Astyanax queries begin with a single interface and guide you through the possible query options in a natural flow starting with different key queries (single, slice, range) followed by column level qualifiers.  Once the query is ready you many call several different execute() methods which provide different internal implementations for parallelizing the query execution on the client.  Each query will return the proper level of information (Rows, Row, ColumnList, Column, Count) with the appropriate types derived from the ColumnFamily definition object.
+Astyanax queries begin with a single interface and guide you through the possible query options in a natural flow starting with different key queries (single, slice, range) followed by column level qualifiers.  Once the query is ready you may call several different execute() methods which provide different internal implementations for parallelizing the query execution on the client.  Each query will return the proper level of information (Rows, Row, ColumnList, Column, Count) with the appropriate types derived from the ColumnFamily definition object.
 
 h3.  Reading a single row
 

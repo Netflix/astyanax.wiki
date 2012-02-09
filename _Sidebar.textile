@@ -1,6 +1,6 @@
 "Getting Started":/Netflix/astyanax/wiki/Getting-Started
 "Configuration":/Netflix/astyanax/wiki/Configuration
-"Connection Pool":/Netflix/astyanax/wiki/Connection-Pool
+"Connection Pool":/Netflix/astyanax/wiki/Features
 "Monitoring":/Netflix/astyanax/wiki/Monitoring
 "Recipes":/Netflix/astyanax/wiki/Recipes
 "Examples":/Netflix/astyanax/wiki/Examples

@@ -2,6 +2,24 @@ Coming soon...
 
 h2.  Connection Pool
 
+h3.  Host name supplier
+
+The host supplier associates the connection pool with a dynamic host registry.  The connection pool will frequently poll this supplier for the current list of hosts and update its internal host connection pools to account for new or removed hosts.  This is very useful for running with potentially ephemeral hosts that don't have fixed ip addresses or host names.  A host supplier is also required if you wish to recover from catastrophic outages where the entire cluster has been terminated and none of the seeds are relevant.  
+
+The host supplier can also be used in conjunction with describe_ring to filter out hosts in the ring.  This can be used to force the client to only connect to hosts in a specific cloud zone or region.
+
+The following example shows how we use the host supplier at Netflix.  We have a discovery service with which all hosts must register.  The NetflixDiscoveryHostSupplier returns only hosts that are up and registered with our discovery service.
+```java
+keyspace = new AstyanaxContext.Builder()
+    .forCluster("SomeCluster")
+    .forKeyspace("SomeKeyspace")
+    .withHostSupplier(new NetflixDiscoveryHostSupplier("SomeCluster"))
+...
+    .buildKeyspace(ThriftFamilyFactory.getInstance());
+```
+
+When implementing your own host supplier notice that it returns a Map<BigInteger, List<Host>>.  The BigInteger represents the start token in the ring while the list of hosts represents the hosts that own the token range starting with this token.  If you are with to defer token discovery to the internal discribe_ring then simply provide a map that only has one entry with token "0".
+ 
 h3.  Token Aware
 
 The following example shows how to set up the token aware connection pool.  The first example sets up a basic token aware pool which will round robin all hosts within a token range.

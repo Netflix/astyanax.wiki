@@ -27,7 +27,7 @@ context.start();
 Keyspace keyspace = context.getEntity();
 ```
 
-This example shows how to set up token aware with latency aware using a simple moving average to sort and score hosts within a partition.  (Note, SmaLatencyScoreStrategyImpl will be redone soon to not depend on the config object)
+This example shows how to set up token aware with latency aware using a simple moving average to sort and score hosts within a partition.  (Note, SmaLatencyScoreStrategyImpl will be redone soon to not depend on the config object)  You will likely want to experiment with these values for your specific use case.  Depending on the type of operations you perform there may be huge variance in the latency so you may want to increase the latency aware window size to smooth out the averages.
 
 ```java
 
@@ -37,7 +37,7 @@ ConnectionPoolConfigurationImpl poolConfig = new ConnectionPoolConfigurationImpl
         .setSeeds("127.0.0.1:9160")
         .setLatencyAwareUpdateInterval(10000)  // Will resort hosts per token partition every 10 seconds
         .setLatencyAwareResetInterval(10000) // Will clear the latency every 10 seconds
-        .setLatencyAwareBadnessThreshold(1.0) // Will sort hosts if a host is more than 100% worse than the best 
+        .setLatencyAwareBadnessThreshold(0.50) // Will sort hosts if a host is more than 100% slower than the best and always assign connections to the fastest host, otherwise will use round robin
         .setLatencyAwareWindowSize(100) // Uses last 100 latency samples
 ;
 poolConfig.setLatencyScoreStrategy(new SmaLatencyScoreStrategyImpl(poolConfig)); // Enabled SMA.  Omit this to use round robin with a token range

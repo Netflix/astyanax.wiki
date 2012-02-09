@@ -1,4 +1,6 @@
+
 h2. Connection Pool
+
 Astyanax provides a complete abstraction of the connection pool implementation from the API layer.  Some key features include,
 
 #  Automatic failover with context

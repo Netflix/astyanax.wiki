@@ -107,6 +107,28 @@ try {
 }
 ```
 
+h2. Query all with callback
+This query breaks up the keys into token ranges and queries each range in a separate thread.
+
+```java
+keyspace.prepareQuery(CF_STANDARD1)
+    .getAllRows()
+    .setRowLimit(100)  // Read in blocks of 100
+    .setRepeatLastToken(false)
+    .withColumnRange(new RangeBuilder().setLimit(2).build())
+    .executeWithCallback(new RowCallback<String, String>() {
+        @Override
+        public void success(Rows<String, String> rows) {
+            // Do something with the rows that were fetched.  Called once per block.
+        }
+
+        @Override
+        public boolean failure(ConnectionException e) {
+            return true;  // Returning true will continue, false will terminate the query
+        }
+    });
+```
+
 h2. Counting number of columns in a response
 
 Cassandra provides an API to count the number of columns in a reponse without returning the query data. &nbsp;This is not a constant time operation because Cassandra actually has to read the row and count the columns. &nbsp;This will be optimized in a future version.

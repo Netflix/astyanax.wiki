@@ -4,4 +4,4 @@ After calling prepareQuery or prepareMutation call setConsistencyLevel(...) with
 
 h2.  Where are the unit tests
 
-They exist and are in the process of moving from our internal repository to github
+src/test/java/...

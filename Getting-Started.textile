@@ -116,7 +116,7 @@ static ColumnFamily<String, SessionEvent> CF_SESSION_EVENTS
   = new ColumnFamily<String, SessionEvent>("SessionEvents", 
     StringSerializer.get(), eventSerializer);
 
-// Querying cassandra for all columns of row key "SomeSessionId" starting with 
+// Querying cassandra for all columns of row key "SomeUserName" starting with 
 keyspace.prepareQuery(CF_SESSION_EVENTS)
   .getKey("SomeUserName")
   .withColumnRange(

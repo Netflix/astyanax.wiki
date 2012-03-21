@@ -64,7 +64,7 @@ h3.  Reading a single row
 
 ```java
 OperationResult<ColumnList<String>> result =
-  ks.prepareQuery(CF_USER_INFO, keyName)
+  ks.prepareQuery(CF_USER_INFO)
     .getKey("Key1")
     .execute();
 ColumnList<String> columns = result.getResult();

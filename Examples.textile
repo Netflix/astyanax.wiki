@@ -288,7 +288,7 @@ public class SessionEvent{
 static AnnotatedCompositeSerializer<SessionEvent> eventSerializer
       = new AnnotatedCompositeSerializer<SessionEvent>(SessionEvent.class);
 static ColumnFamily<String, SessionEvent> CF_SESSION_EVENTS
-      = new ColumnFamily<String, SessionEvent>(”SessionEvents",
+      = new ColumnFamily<String, SessionEvent>("SessionEvents",
             StringSerializer.get(), eventSerializer);
 
 // Querying cassandra for an entire row

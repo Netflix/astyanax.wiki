@@ -293,7 +293,7 @@ static ColumnFamily<String, SessionEvent> CF_SESSION_EVENTS
 
 // Querying cassandra for an entire row
 OperationResult<ColumnList<SessionEvent>> result = keyspace.prepareQuery(CF_SESSION_EVENTS)
-    .getKey(”UserId1")
+    .getKey("UserId1")
     .withColumnRange(eventSerializer.buildRange()
         .withPrefix("SessionId1")
 	.greaterThanEquals(TimeUUIDUtils.getMicrosTimeUUID(startTime))

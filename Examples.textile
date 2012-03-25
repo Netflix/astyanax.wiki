@@ -490,7 +490,7 @@ MyBean              bean = mapper.newInstance(result);
 // writing a bean
 MutationBatch              mutationBatch = keyspace.prepareMutationBatch();
 ColumnListMutation<String> columnListMutation = mutationBatch.withRow(columnFamily, id);
-mapping.fillMutation(myBean, columnListMutation);
+mapper.fillMutation(myBean, columnListMutation);
 mutationBatch.execute();
 ```
 

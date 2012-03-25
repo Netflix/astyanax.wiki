@@ -364,7 +364,7 @@ keyspace.prepareQuery(CF_STANDARD1)
 
 h2. Copy results of a query to another column family
 ```java
-OperationResult<Void> result = 
+OperationResult<Void> result =
 keyspace.prepareQuery(CF_STANDARD1)
   .getKey(rowKey).copyTo(CF_STANDARD2, rowKey)
   .execute();

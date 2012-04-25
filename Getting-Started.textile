@@ -1,6 +1,6 @@
 h2. Initializing Astyanax
 
-To start using Astyanax you must first create a context that captures the connection pool, API and monitoring for your cassandra client.  Default implementations for these components are provided but you can provide your own.  Configuration and monitoring are some of the components that you will most likely want to implement to bind to your company's specific implementations.  
+To start using Astyanax you must first create a context that captures the connection pool, API and monitoring for your Cassandra client.  Default implementations for these components are provided but you can provide your own.  Configuration and monitoring are some of the components that you will most likely want to implement to bind to your company's specific implementations.  
 
 ```java
 AstyanaxContext<Keyspace> context = new AstyanaxContext.Builder()
@@ -56,7 +56,7 @@ try {
 }
 ```
 
-h2.  Reading data from cassandra
+h2.  Reading data from Cassandra
 
 Astyanax queries begin with a single interface and guide you through the possible query options in a natural flow starting with different key queries (single, slice, range) followed by column level qualifiers.  Once the query is ready you may call several different execute() methods which provide different internal implementations for parallelizing the query execution on the client.  Each query will return the proper level of information (Rows, Row, ColumnList, Column, Count) with the appropriate types derived from the ColumnFamily definition object.
 
@@ -157,7 +157,7 @@ try {
 
 h2.  Iterate through the entire keyspace
 
-This is arguably a very bad use case of cassandra but one that is very useful for column families that store a small number of rows.  Astyanax provides two methods for executing this type of query.  The first, wraps the iterator interface and transparently queries cassandra when .next() is called.  The second queries each token range from a separate thread and returns the rows via a callback interface.  
+This is arguably a very bad use case of Cassandra but one that is very useful for column families that store a small number of rows.  Astyanax provides two methods for executing this type of query.  The first, wraps the iterator interface and transparently queries cassandra when .next() is called.  The second queries each token range from a separate thread and returns the rows via a callback interface.  
 
 ```java
 try {

@@ -23,10 +23,12 @@ ObjectMetadata meta2 = ChunkedStorage.newInfoReader(provider, objName)
 h3.  Deleting an object
 ```java
 ChunkedStorage.newDeleter(provider, objName).call();
-EDIT
-Getting object info
+```
+
+h3.  Getting object info
 Use this to determine the object size when creating a ByteArrayInputStream.
 
+```java
 ObjectMetadata meta = ChunkedStorage.newInfoReader(provider, objName).call();
 int objectSize = meta.getObjectSize();
 

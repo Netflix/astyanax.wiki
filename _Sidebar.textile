@@ -6,7 +6,8 @@
 ** [[DistributedRowLock]]
 ** [[UniquenessConstraint]]
 ** [[MultiRowUniquenessConstraint]]
-** [[Chunked-Object-Store]]
+** [[ChunkedObjectStore]]
+** [[ReverseIndexSearch]]
 * [[Examples]]
 * "Javadoc":http://netflix.github.com/astyanax/javadoc/
 * [[EntityMapping]]

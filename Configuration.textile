@@ -1,5 +1,3 @@
-Coming soon...
-
 h2.  Connection Pool
 
 h3.  Host name supplier

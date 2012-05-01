@@ -1,4 +1,4 @@
-* [Getting-Started]
+* [[Getting-Started]]
 * "Configuration":/Netflix/astyanax/wiki/Configuration
 * "Features":/Netflix/astyanax/wiki/Features
 * "Monitoring":/Netflix/astyanax/wiki/Monitoring

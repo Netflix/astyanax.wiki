@@ -1,6 +1,6 @@
 Storing large objects in cassandra has to be done carefully since it can cause excessive heap pressure and hot spots. Astyanax provides utility classes that address this issues by splitting up large objects into multiple keys and handles fetching them in random order to reduce hot spots.
 
-h2. Storing an object
+h3.  Storing an object
 ```java
 ChunkedStorageProvider provider = new CassandraChunkedStorageProvider(keyspace, CF_DATA.getName());
          
@@ -11,7 +11,7 @@ ObjectMetadata meta = ChunkedStorage.newWriter(provider, objName, someInputStrea
     .call();
 ```
 
-h2. Reading an object
+h3.  Reading an object
 ```java
 ObjectMetadata meta2 = ChunkedStorage.newInfoReader(provider, objName)
     .withBatchSize(11)        // Randomize fetching blocks within a batch.  The batch should be a small multiple of the number of nodes
@@ -20,7 +20,7 @@ ObjectMetadata meta2 = ChunkedStorage.newInfoReader(provider, objName)
     .call();
 ```
 
-h2. Deleting an object
+h3.  Deleting an object
 ```java
 ChunkedStorage.newDeleter(provider, objName).call();
 EDIT

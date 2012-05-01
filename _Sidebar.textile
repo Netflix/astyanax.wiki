@@ -2,7 +2,7 @@
 * [[Configuration]]
 * [[Features]]
 * [[Monitoring]]
-* [[Recipes]]
+* Recipes
 ** [[DistributedRowLock]]
 ** [[UniquenessConstraint]]
 ** [[MultiRowUniquenessConstraint]]

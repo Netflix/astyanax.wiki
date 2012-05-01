@@ -26,6 +26,7 @@ ChunkedStorage.newDeleter(provider, objName).call();
 ```
 
 h3.  Getting object info
+
 Use this to determine the object size when creating a ByteArrayInputStream.
 
 ```java

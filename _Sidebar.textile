@@ -3,10 +3,10 @@
 * [[Features]]
 * [[Monitoring]]
 * Recipes
-** [[DistributedRowLock]]
-** [[UniquenessConstraint]]
-** [[MultiRowUniquenessConstraint]]
-** [[ChunkedObjectStore]]
+** [[Distributed-Row-Lock]]
+** [[Uniqueness-Constraint]]
+** [[Multi-Row-Uniqueness-Constraint]]
+** [[Chunked-Object-Store]]
 ** [[Reverse-Index-Search]]
 * [[Examples]]
 * "Javadoc":http://netflix.github.com/astyanax/javadoc/

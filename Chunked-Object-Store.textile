@@ -1,12 +1,14 @@
 Storing large objects in cassandra has to be done carefully since it can cause excessive heap pressure and hot spots. Astyanax provides utility classes that address this issues by splitting up large objects into multiple keys and handles fetching them in random order to reduce hot spots.
 
 h3.  Creating a provider
+
 Before calling any of the read/write APIs you must first create a provider.  A basic cassandra chunked provider is provided with Astyanax.  You can write you own if you'd like to customize it further.
 ```java
 ChunkedStorageProvider provider = new CassandraChunkedStorageProvider(keyspace, "data_column_family_name");
 ```
 
 h3.  Storing an object
+
 The ObjectWriter will break up the file into chunks and push them to cassandra from multiple threads.  
 
 ```java
@@ -18,6 +20,7 @@ ObjectMetadata meta = ChunkedStorage.newWriter(provider, objName, someInputStrea
 ```
 
 h3.  Reading an object
+
 The file is read directly into an OutputStream.  The ObjectReader handles parallelizing and randomizing the requests in batches.  
 ```java
 // For this example we create a byte array output stream, which requires us to first read
@@ -34,6 +37,7 @@ meta = ChunkedStorage.newReader(provider, objName, os)
 ```
 
 h3.  Deleting an object
+
 ```java
 ChunkedStorage.newDeleter(provider, objName).call();
 ```

@@ -1,5 +1,8 @@
 The purpose of this recipe to optimize a uniqueness constraint check on multiple row keys in multiple column families within the same keyspace.  The recipe works by first writing a unique column to ALL rows being checked.  Each row is then read in sequence to verify if there is a collision.  If no collisions are identified the unique lock columns are committed without a TTL or expiration date.  Otherwise all columns are rolled back.  
 
+###  Column Family Settings
+For this recipe to work the column family can have any key and default validation class but the comparator type must be UTF8Type.  Also, it must be set up with replication factor 3, for quorum.  Calls use QUORUM_LOCL but can be modified to use QUORUM_EACH.
+
 ###  Check uniqueness of multiple rows
 For example, let's say you need to ensure that a both a username and email address are unique as part of a sign up operation.
 

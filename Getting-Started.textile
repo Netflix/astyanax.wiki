@@ -107,7 +107,7 @@ Astyanax provides a simple annotation based definition for composite columns. Th
 // Annotated composite class
 Class SessionEvent{
   private @Component(ordinal=0) String   sessiondId;
-  private @Component(ordinal=1) TimeUUID timestamp;
+  private @Component(ordinal=1) UUID timestamp;
   
   public SessionEvent() {
   }

@@ -20,7 +20,7 @@ m.withRow(CF_STANDARD1, rowKey)
     .putColumn("Column2", "X", null);
 
 m.withRow(CF_STANDARD1, rowKey2)
-    .putColumn("Colum1", "Y", null);
+    .putColumn("Column1", "Y", null);
 
 try {
     OperationResult<Void> result = m.execute();

@@ -9,6 +9,7 @@
 ** [[Chunked-Object-Store]]
 ** [[Reverse-Index-Search]]
 * [[Examples]]
+** [[Create-Column-Family]]
 * "Javadoc":http://netflix.github.com/astyanax/javadoc/
 * [[EntityMapping]]
 * [[Utilities]]

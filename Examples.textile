@@ -269,7 +269,11 @@ Long counterValue = result.getLongValue();
 
 h3. Clearing a counter
 
-To clear a counter first read the value and then add the negative of that value.  Counter columns do not have TTL.
+To clear a counter first read the value and then add the negative of that value.  Counter columns do not have TTL.  They can be explicitly deleted using the following:
+
+```java
+keyspace.prepareColumnMutation(CF_COUNTER1,key,columnName).deleteCounterColumn().execute();
+```
 
 h2. Composite columns
 

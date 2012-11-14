@@ -13,7 +13,7 @@ boolean result = new AllRowsReader.Builder<String, String>(keyspace, CF_STANDARD
         .call();
 ```
 
-h2.  Reading only the row keys
+h2. Reading only the row keys
 
 ```java
 boolean result = new AllRowsReader.Builder<String, String>(keyspace, CF_STANDARD1)

@@ -17,4 +17,5 @@
 * "Javadoc":http://netflix.github.com/astyanax/javadoc/
 * [[EntityMapping]]
 * [[Utilities]]
+* [[Cassandra-Compatibility]]
 * [[FAQ]]

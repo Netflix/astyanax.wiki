@@ -3,7 +3,7 @@ Astyanax provides a mechanism to programmatically create keyspaces and column fa
 h2. Create a Keyspace
 
 Assuming you already created your keyspace object you can then create the actual keyspace by calling
-```
+```java
 keyspace.createKeyspace(ImmutableMap.<String, Object>builder()
     .put("strategy_options", ImmutableMap.<String, Object>builder()
         .put("us-east", "3");
@@ -16,13 +16,13 @@ keyspace.createKeyspace(ImmutableMap.<String, Object>builder()
 
 h2. Dropping a keyspace
 
-```
+```java
 keyspace.dropKeyspace()
 ```
 
 h2. Create a column family using defaults
 
-```
+```java
 ColumnFamily<String, String> CF_STANDARD1 = ColumnFamily
     .newColumnFamily("Standard1", StringSerializer.get(), StringSerializer.get());
 
@@ -31,7 +31,7 @@ keyspace.createColumnFamily(CF_STANDARD1,null);
 
 h2. Create a column family and add indexes
 
-```
+```java
 keyspace.createColumnFamily(CF_STANDARD1, ImmutableMap.<String, Object>builder()
     .put("column_metadata", ImmutableMap.<String, Object>builder()
         .put("Index1", ImmutableMap.<String, Object>builder()
@@ -50,6 +50,6 @@ keyspace.createColumnFamily(CF_STANDARD1, ImmutableMap.<String, Object>builder()
 
 h2. Drop a column family
 
-```
+```java
 keyspace.dropColumnFamily(CF_STANDARD1);
 ```

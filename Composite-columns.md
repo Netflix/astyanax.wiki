@@ -25,3 +25,4 @@ OperationResult<ColumnList<SessionEvent>> result = keyspace.prepareQuery(CF_SESS
 	.lessThanEquals(TimeUUIDUtils.getMicrosTimeUUID(endTime)))
 ).execute();
 ```
+

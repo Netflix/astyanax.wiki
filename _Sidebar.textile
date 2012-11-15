@@ -13,6 +13,7 @@
 ** [[Create-Column-Family]]
 ** [[Reading-Data]]
 ** [[Writing-Data]]
+** [[Composite-Columns]]
 * "Javadoc":http://netflix.github.com/astyanax/javadoc/
 * [[EntityMapping]]
 * [[Utilities]]

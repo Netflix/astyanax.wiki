@@ -1,11 +1,10 @@
 AstyanaxContext<Cluster> clusterContext = connectClusterContext(clusterName, port, hosts);
 		clusterContext.start();
-		ColumnFamilyDefinition cfDefinition = clusterContext.getEntity().makeColumnFamilyDefinition()
+		ColumnFamilyDefinition cfDefinition =      clusterContext.getEntity().makeColumnFamilyDefinition()
 			.setKeyspace(ks)
 			.setName(cfName)
 			.setComparatorType("UTF8Type")
 			.setKeyValidationClass("UTF8Type");
-		
 		if (counter) {
 			cfDefinition.setDefaultValidationClass("CounterColumnType");
 		}

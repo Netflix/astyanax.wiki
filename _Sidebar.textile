@@ -10,7 +10,7 @@
 ** [[Reverse-Index-Search]]
 ** [[All-Rows-Query]]
 * [[Examples]]
-** [[Create-Column-Family]]
+** [[Create-keyspace-or-column-family]]
 ** [[Reading-Data]]
 ** [[Writing-Data]]
 ** [[Composite-Columns]]

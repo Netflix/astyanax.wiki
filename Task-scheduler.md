@@ -7,9 +7,9 @@ This recipe uses cassandra as the persistence for a scheduling queue.  The imple
 
 Each shard is implemented as a separate wide row with the shard name as the row key and columns representing items in the queue.
 
-The row key format is <QueueName>:<RollingTimeShard>:<ConcurrencyShard>.  
+The row key format is {QueueName}:{RollingTimeShard}:{ConcurrencyShard}.  
 
-The column format is a composite which takes advantage of the composite comparator type sorted to achieve several key features.  The structure is <MessageType><Priority><TimeUUID><State>.
+The column format is a composite which takes advantage of the composite comparator type sorted to achieve several key features.  The structure is {MessageType}{Priority}{TimeUUID}{State}.
 
 ## MessageType
 Metadata (0) - Metadata is used to store any scheduler configuration information and to notify clients of configuration changes (this ins't implemented yet)

@@ -72,3 +72,5 @@ try {
       LOG.error(e);
 }
 ```
+## How are timestamps specified
+TODO

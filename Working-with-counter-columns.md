@@ -1,10 +1,10 @@
 Cassandra supports counter columns which implement a distributed count.  
 
-# Command to create a counter column family via the CLI
+## Command to create a counter column family via the CLI
 
 See [Cassandra Counter Columns](http://wiki.apache.org/cassandra/Counters)
 
-# Defining the ColumnFamily for a counter column
+## Defining the ColumnFamily for a counter column
 
 ```java
 public static final ColumnFamily<Long, String> CF_COUNTER1 =
@@ -14,7 +14,7 @@ public static final ColumnFamily<Long, String> CF_COUNTER1 =
         StringSerializer.get());
 ```
 
-# Incrementing counter columns
+## Incrementing counter columns
 
 To increment using the single column mutator.
 ```java
@@ -31,7 +31,7 @@ m.withRow(CF_COUNTER1, rowKey)
 m.execute();
 ```
 
-# Querying counter column values
+## Querying counter column values
 
 Counter column values are retrieved using the same call as regular column except for that all calls except for getLongValue() will throw an exception.
 
@@ -43,7 +43,7 @@ Column<String> result = keyspace.prepareQuery(CF_COUNTER1)
 Long counterValue = result.getLongValue();
 ```
 
-# Clearing a counter
+## Clearing a counter
 
 To clear a counter first read the value and then add the negative of that value.  Counter columns do not have TTL.  They can be explicitly deleted using the following:
 

@@ -1,7 +1,7 @@
-Experimental!!!
+Experimental and not yet released !!!
 
 # Overview
-This recipe uses cassandra as the persistence for a scheduling queue.  The implementation uses a combination of the distributed row lock recipe and two layers of sharding (yes sharding) to achieve a high throughput durable queue.  Sharding solves two problems.  The first is a time based rolling shard where at any given time most of the traffic is going to one shard.  The reason for this is to minimize the impact of a growing wide row and to allow compaction to clean up.  This is a rolling (i.e. mod) shard to avoid having to go back and check any old shards that may contain data.   The second layer of sharding is meant to distribute load across the cluster.  This mitigates hot spots and also reduces lock contention where there are multiple client.
+This recipe uses cassandra to implement a a durable message queue.  The implementation uses a combination of the distributed row lock recipe and two layers of sharding (yes sharding) to achieve a high throughput durable queue.  Sharding solves two problems.  The first is a time based rolling shard where at any given time most of the traffic is going to one shard.  The reason for this is to minimize the impact of a growing wide row and to allow compaction to clean up.  This is a rolling (i.e. mod) shard to avoid having to go back and check any old shards that may contain data.   The second layer of sharding is meant to distribute load across the cluster.  This mitigates hot spots and also reduces lock contention where there are multiple client.
 
 # Data Model
 
@@ -12,75 +12,75 @@ The row key format is {QueueName}:{RollingTimeShard}:{ConcurrencyShard}.
 The column format is a composite which takes advantage of the composite comparator type sorted to achieve several key features.  The structure is {MessageType}{Priority}{TimeUUID}{State}.
 
 ## MessageType
-Metadata (0) - Metadata is used to store any scheduler configuration information and to notify clients of configuration changes (this ins't implemented yet)
+Metadata (0) - Metadata is used to store any queue configuration information and to notify clients of configuration changes (this ins't implemented yet)
 Lock (1) - Row lock columns exist on the same row to take advantage of row level isolation and to reduce having to make separate calls for releasing the lock and updating the queue.
-Task (2) - This is the actual task.  
+Message (2) - This is the actual message.  
 
-This structure makes it possible to read both the lock columns and task in a single call to cassandra thereby reducing overhead.  All of the lock columns will be at the top of the response followed by the actual tasks.
+This structure makes it possible to read both the lock columns and message in a single call to cassandra thereby reducing overhead.  All of the lock columns will be at the top of the response followed by the actual messages.
 
 ## Priority
 Priority makes it possible to inject high priority messages for processing.  
 
 ## TimeUUID
-TimeUUID provides both uniqueness and sorting by time of tasks in the queue.  For lock columns it is primarily used to guarantee unique ids for clients trying to take the lock.  Time ordering provides both FIFO like semantics as well as future task execution.
+TimeUUID provides both uniqueness and sorting by time of messages in the queue.  For lock columns it is primarily used to guarantee unique ids for clients trying to take the lock.  Time ordering provides both FIFO like semantics as well as delayed message execution.
 
 ## State
 State is used by the locking algorithm.
 
 # Examples
 
-## Creating a Scheduler client
-The first step to using the scheduler is to create a TaskScheduler instance.  Multiple producers and consumers may be created from a single TaskScheduler instance.  
+## Creating a message queue client
+The first step to using the queue is to create a MessageQueue instance.  Multiple producers and consumers may be created from a single MessageQueue instance.  
 
-The following example shows how to create a scheduler with 50 rolling time shards of 30 seconds and 20 concurrency shards within each time shard.  That's a total of 1000 rows being used by the scheduler.   Notice that the scheduler uses a keyspace client that was previously created.
+The following example shows how to create a message queue with 50 rolling time shards of 30 seconds and 20 concurrency shards within each time shard.  That's a total of 1000 rows being used by the message queue.   Notice that the message queue uses a keyspace client that was previously created.
 ```
-CountingSchedulerStats stats  = new CountingSchedulerStats();
-TaskScheduler scheduler = new ShardedDistributedScheduler.Builder()
+CountingQueueStats stats  = new CountingQueueStats();
+MessageQueue queue = new ShardedDistributedMessageQueue.Builder()
     .withConsistencyLevel(ConsistencyLevel.CL_QUORUM)
-    .withColumnFamily("Scheduler")
+    .withColumnFamily("Queue")
     .withKeyspace(keyspace)
-    .withSchedulerStats(stats)
+    .withQueueStats(stats)
     .withBuckets(50,  30,  TimeUnit.SECONDS)
     .withShardCount(20)
     .withPollInterval(100L,  TimeUnit.MILLISECONDS)
     .build();
 ```
 
-## Create the scheduler
-The TaskScheduler API provides a convenience method that creates a metadata row within the same column family as the shards which other clients can read to get the scheduler configuration (mainly number of shards).  
+## Create the queue
+The MessageQueue API provides a convenience method that creates a metadata row within the same column family as the shards which other clients can read to get the queue configuration (mainly number of shards).  
 ```
-scheduler.createScheduler();
+queue.createQueue();
 ```
 
 ## Producing events
 Events may be inserted one at a time or in bulk.  Note that a row doesn't need to be locked when producing events.
 
 ```
-TaskProducer producer = scheduler.createProducer();
-producer.scheduleTask(new Task().setData("The quick brown fox jumped over the lazy cow"));
+MessageProducer producer = queue.createProducer();
+producer.sendMessage(new Message().setData("The quick brown fox jumped over the lazy cow"));
 ```
 
 ## Consuming events
 
 Events are consumed using the following sequence
 1.  Lock a shard
-2.  Read N tasks
-3.  Submit a single mutation which releases the lock, delete the tasks, inserts a timeout task for each task. 
-4.  Process the task 
-5.  ACK the task by deleting the timeout column
+2.  Read N messages
+3.  Submit a single mutation which releases the lock, delete the messages, inserts a timeout message for each message. 
+4.  Process the message 
+5.  ACK the message by deleting the timeout column
 
-The following example reads a block of up to 100 tasks and acks the entire set with one call.  Tasks can be ack'd individually as well.
+The following example reads a block of up to 100 messages and acks the entire set with one call.  Messages can be ack'd individually as well.
 ```
-Collection<Task> tasks = null;
+Collection<Message> messages = null;
 try {
-    tasks = consumer.acquireTasks(100);
+    messages = consumer.readMessages(100);
     try {
-        for (Task task : tasks) {
-            // Do something with the task
+        for (Message message : messages) {
+            // Do something with the message
         }
     }
 finally {
-    if (tasks != null) 
-        consumer.ackTasks(tasks);
+    if (messages != null) 
+        consumer.ackMessage(messages);
 }
 ```

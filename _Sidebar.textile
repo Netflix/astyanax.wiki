@@ -12,8 +12,9 @@
 ** [[Message-Queue]]
 * [[Examples]]
 ** [[Create-keyspace-or-column-family]]
-** [[Reading-Data]]
 ** [[Writing-Data]]
+** [[Reading-Data]]
+** [[Working-with-counter-columns]]
 ** [[Composite-Columns]]
 * "Javadoc":http://netflix.github.com/astyanax/javadoc/
 * [[EntityMapping]]

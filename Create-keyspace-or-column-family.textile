@@ -1,10 +1,10 @@
-Keyspaces and column families may be created programmatically using either the Cluster interface or the Keyspace interface.  Use the Cluster interface if your application needs a single connection pool to access the entire cluster.  Use the Keyspace interface to operate on a specific keyspace.  With the Keyspace level API astyanax automatically populates certain attributes such as the keyspace name and column family definition using the ColumnFamily definition object.   
+Astyanax provides a mechanism to programmatically create keyspaces and column families based on the Keyspace and ColumnFamily objects.  The API will pick up the names and validators from the object but will allow for overrides in an operation Map<String, Object>.  The API supports all properties supported by the CLI.
 
-The API accepts maps of Object for properties and may contain any parameter that is supported by the CLI.
+Keyspaces and column families may be created programmatically using either the Cluster interface or the Keyspace interface.  Use the Cluster interface if your application needs a single connection pool to access the entire cluster.  Use the Keyspace interface to operate on a specific keyspace. 
 
 h2. Creating a keyspace
 
-First, create the Keyspace object.  The actual keyspace doesn't have to exist in cassandra 
+First, create the Keyspace client.  The actual keyspace doesn't have to exist in cassandra 
 
 ```
 AstyanaxContext<Keyspace> ctx = new AstyanaxContext.Builder()
@@ -18,6 +18,7 @@ Keyspace keyspace = ctx.getEntity();
 Create the keyspace "MyKeyspace"
 
 ```
+// Using simple strategy
 keyspace.createKeyspace(ImmutableMap.<String, Object>builder()
     .put("strategy_options", ImmutableMap.<String, Object>builder()
         .put("replication_factor", "1")
@@ -25,6 +26,17 @@ keyspace.createKeyspace(ImmutableMap.<String, Object>builder()
     .put("strategy_class",     "SimpleStrategy")
         .build()
      );
+
+// Using network topology
+keyspace.createKeyspace(ImmutableMap.<String, Object>builder()
+    .put("strategy_options", ImmutableMap.<String, Object>builder()
+        .put("us-east", "3");
+        .put("eu-west", "3");
+        .build())
+    .put("strategy_class",     "NetworkTopologyStrategy")
+    .build()
+     );
+
 ```
 
 h2. Dropping a keyspace

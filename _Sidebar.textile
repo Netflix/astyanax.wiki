@@ -18,6 +18,7 @@
 ** [[Composite-Columns]]
 ** [[Entity-Mapping]]
 ** [[CQL]]
+** [[Customizing-Calls]]
 * "Javadoc":http://netflix.github.com/astyanax/javadoc/
 * [[Utilities]]
 * [[Cassandra-Compatibility]]

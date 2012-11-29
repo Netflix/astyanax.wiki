@@ -181,3 +181,58 @@ OperationResult<ColumnList<String>> r = keyspace.prepareQuery(CF_STANDARD1)
     .withColumnSlice("First", "Last", "Age")
     .execute();
 ```
+
+## How to use an index query
+
+To use secondary indexes you must first configure your column family with column metadata that tells cassandra for which columns to create to secondary index.  Cassandra currrently only supports KEYS index types which is essentially a hash lookup.
+
+```java
+create column family UserInfo with
+  comparator = UTF8Type and
+  column_metadata =
+  [
+    {column_name: first, validation_class: UTF8Type},
+    {column_name: last, validation_class: UTF8Type},
+    {column_name: age, validation_class: UTF8Type, index_type: KEYS}
+  ];
+```
+
+```java
+OperationResult<Rows<String, String>> result;
+result = keyspace.prepareQuery(CF_STANDARD1)
+    .searchWithIndex()
+    .setLimit(100)   // Number of rows returned
+    .addExpression()
+        .whereColumn("age").equals().value(26)
+    .execute();
+```
+
+In the event that you want to reuse an index expression then you can create a prepared index expression from the column family and then provide it to the index query by calling addPreparedExpressions.  Expressions in the list are anded (sorry there is no OR in Cassandra).
+
+```java
+PreparedIndexExpression<String, String> clause = CF_STANDARD1.newIndexClause().whereColumn("Index1").equals().value(26);
+OperationResult<Rows<String, String>> result;
+result = keyspace.prepareQuery(MockConstants.CF_STANDARD1)
+	.searchWithIndex()
+	.setStartKey("")
+	.addPreparedExpressions(Arrays.asList(clause))
+	.execute();
+```
+
+When using an index query to query large result sets it is best to paginate through the result otherwise you are likely to get timeout exceptions from cassandra.
+
+```java
+IndexQuery<String, String> query = keyspace.prepareQuery(CF_STANDARD1)
+	.searchWithIndex()
+		.setLimit(10)  // This is the page size
+		.setIsPaginating()
+		.addExpression()
+			.whereColumn("Index2").equals().value(42);
+
+	while (!(result = query.execute()).getResult().isEmpty()) {
+		pageCount++;
+		rowCount += result.getResult().size();
+		for (Row<String, String> row : result.getResult()) {
+		}
+	}
+```

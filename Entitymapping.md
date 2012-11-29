@@ -1,3 +1,0 @@
-Coming soon...
-
-See the Mapping section on the [Examples page](https://github.com/Netflix/astyanax/wiki/Examples)

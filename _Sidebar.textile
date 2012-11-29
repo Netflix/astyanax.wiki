@@ -10,7 +10,7 @@
 ** [[Reverse-Index-Search]]
 ** [[All-Rows-Query]]
 ** [[Message-Queue]]
-* [[Examples]]
+* Examples
 ** [[Create-keyspace-or-column-family]]
 ** [[Writing-Data]]
 ** [[Reading-Data]]

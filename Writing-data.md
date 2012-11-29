@@ -1,3 +1,4 @@
+Data can be written to cassandra either one column at a time or in batches.  
 
 # Inserting data into Cassandra
 

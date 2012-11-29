@@ -16,8 +16,8 @@
 ** [[Reading-Data]]
 ** [[Working-with-counter-columns]]
 ** [[Composite-Columns]]
+** [[Entity-Mapping]]
 * "Javadoc":http://netflix.github.com/astyanax/javadoc/
-* [[Entity-Mapping]]
 * [[Utilities]]
 * [[Cassandra-Compatibility]]
 * [[FAQ]]

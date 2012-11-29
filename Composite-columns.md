@@ -26,3 +26,26 @@ OperationResult<ColumnList<SessionEvent>> result = keyspace.prepareQuery(CF_SESS
 ).execute();
 ```
 
+
+## How to use the PrefixedSerializer (but you really should use Composite columns)
+
+The PrefixedSerializer is useful when you want to store keys or column names from different data domains in the same column family but need to avoid collisions.
+
+The following example shows how to store keys from different domains in the same column family. &nbsp;To do this you actually need to create a separate ColumnFamily definition for each prefix. &nbsp;Note that prefixes must all have the same data type but that the other serializer may be different. &nbsp;This is not the case with column names since column names are sorted. &nbsp;Using different c. &nbsp;For column names it is better to use the CompositeSerializer (coming soon to Astyanax).
+```java
+ColumnFamily<String, String> cfPrefix1 = new ColumnFamily<String, String>("Standard1",
+    new PrefixedSerializer<String, String>("Prefix1_", StringSerializer.get(), StringSerializer.get()),
+    StringSerializer.get(),
+    ColumnType.STANDARD);
+ColumnFamily<String, String> cfPrefix2 = new ColumnFamily<String, String>("Standard1",
+    new PrefixedSerializer<String, String>("Prefix2_", StringSerializer.get(), StringSerializer.get()),
+    StringSerializer.get(),
+    ColumnType.STANDARD);
+MutationBatch m = keyspace.prepareMutationBatch();
+  m.withRow(cfPrefix1, "A")	// This key is actually "Prefix1_A"
+    .putColumn("Column1", "Value1", null);
+  m.withRow(cfPrefix2, "A")	// This key is actually "Prefix2_A"
+    .putColumn("Column1", "Value2", null);
+```
+
+

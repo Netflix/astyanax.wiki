@@ -1,5 +1,4 @@
-
-# Settings a different consistency level for each call
+Settings a different consistency level for each call
 
 ```java
 OperationResult<Void> result =

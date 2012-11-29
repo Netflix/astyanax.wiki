@@ -1,8 +1,9 @@
 Data can be written to cassandra either one column at a time or in batches.  
 
-# Inserting data into Cassandra
+## Inserting or updating data into Cassandra
+Cassandra treats inserts, updates and deletes very similarly as column mutations.  Each mutation has a client supplied timestamp (Cassandra assumes all client clocks are synced).  When resolving the column value for  read cassandra will return the value set for the highest mutation timestamp.    
 
-Simple column update
+### Single column update
 
 ```java
 keyspace.prepareColumnMutation(CF_STANDARD1, rowKey, "Column1")
@@ -10,7 +11,7 @@ keyspace.prepareColumnMutation(CF_STANDARD1, rowKey, "Column1")
     .execute();
 ```
 
-Batch mutation
+### Batch mutation
 ```java
 MutationBatch m = keyspace.prepareMutationBatch();
 
@@ -35,25 +36,7 @@ The last argument to putColumn is the TTL.  TTL is in seconds and is set on a pe
 
 Note: It is not currently possible to set a TTL on counter columns.
 
-# Write ahead log hook
-
-You can hook into a BatchMutation operation to provide your own WAL functionality.  When executing a batch mutation Astyanax will first call the WAL with the mutation, execute the operation, and call either commit or remove to commit the mutation to the WAL on failure or remove from the WAL on success.
-
-```java
-MutationBatch m = keyspace
-   .prepareMutationBatch()
-   .usingWriteAheadLog(writeAheadLog);
-
-// ... fill the mutation
-
-try {
-    OperationResult<Void> result = m.execute();
-} catch (ConnectionException e) {
-    LOG.error(e);
-}
-```
-
-# Deleting data from Cassandra
+## Deleting data from Cassandra
 
 ```java
 MutationBatch m = keyspace.prepareMutationBatch();
@@ -72,5 +55,24 @@ try {
       LOG.error(e);
 }
 ```
+
+## Write ahead log hook
+
+You can hook into a BatchMutation operation to provide your own WAL functionality.  When executing a batch mutation Astyanax will first call the WAL with the mutation, execute the operation, and call either commit or remove to commit the mutation to the WAL on failure or remove from the WAL on success.
+
+```java
+MutationBatch m = keyspace
+   .prepareMutationBatch()
+   .usingWriteAheadLog(writeAheadLog);
+
+// ... fill the mutation
+
+try {
+    OperationResult<Void> result = m.execute();
+} catch (ConnectionException e) {
+    LOG.error(e);
+}
+```
+
 ## How are timestamps specified
 TODO

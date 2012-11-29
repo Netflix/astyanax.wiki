@@ -1,4 +1,4 @@
-h2. Inserting data into Cassandra
+# Inserting data into Cassandra
 
 Simple column update
 
@@ -33,7 +33,7 @@ The last argument to putColumn is the TTL.  TTL is in seconds and is set on a pe
 
 Note: It is not currently possible to set a TTL on counter columns.
 
-h2. Write ahead log hook
+# Write ahead log hook
 
 You can hook into a BatchMutation operation to provide your own WAL functionality.  When executing a batch mutation Astyanax will first call the WAL with the mutation, execute the operation, and call either commit or remove to commit the mutation to the WAL on failure or remove from the WAL on success.
 
@@ -51,7 +51,7 @@ try {
 }
 ```
 
-h2. Deleting data from Cassandra
+# Deleting data from Cassandra
 
 ```java
 MutationBatch m = keyspace.prepareMutationBatch();

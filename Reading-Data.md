@@ -1,4 +1,4 @@
-# Query a single column
+## Query a single column
 
 ```java
 Column<String> result = keyspace.prepareQuery(CF_STANDARD1)
@@ -8,7 +8,7 @@ Column<String> result = keyspace.prepareQuery(CF_STANDARD1)
 String value = result.getStringValue();
 ```
 
-# Query an entire row
+## Query an entire row
 ```java
 ColumnList<String> result = keyspace.prepareQuery(CF_STANDARD1)
     .getKey(rowKey)
@@ -18,7 +18,7 @@ if (!result.isEmpty()) {
 }
 ```
 
-# Paginate through all columns in a row
+## Paginate through all columns in a row
 
 ```java
 ColumnList<String> columns;
@@ -38,7 +38,48 @@ try {
 }
 ```
 
-# Query all with callback
+## Iterate all rows in a column family
+
+The Rows object returned by the query transparently paginates through all rows in the column family.  Since queries to the keyspace are actually done through the iteration it is necessary to set an ExceptionCallback for your application to handle the exceptions.  Return true from the callback to retry or false to exit the iteration loop.
+
+```java
+Rows<String, String>> rows;
+try {
+    rows = keyspace.prepareQuery("ColumnFamilyName")
+        .getAllRows()
+        .setBlockSize(10)
+        .withColumnRange(new RangeBuilder().setMaxSize(10).build())
+        .setExceptionCallback(new ExceptionCallback() {
+             @Override
+             public boolean onException(ConnectionException e) {
+                 try {
+                     Thread.sleep(1000);
+                 } catch (InterruptedException e1) {
+                 }
+                 return true;
+             }})
+        .execute().getResult();
+} catch (ConnectionException e) {
+}
+
+// This will never throw an exception
+for (Row<String, String> row : rows.getResult()) {
+    LOG.info("ROW: " + row.getKey() + " " + row.getColumns().size());
+}
+```
+
+If you just want to get the keys then simply add a column slice with size 0
+
+```java
+OperationResult<Rows<String, String> result =
+keyspace.prepareQuery(CF_STANDARD1)
+  .getAllRows()
+  .withColumnRange(new RangeBuilder().setLimit(0).build())  // RangeBuilder will be available in version 1.13
+  .execute();
+```
+
+
+## Query all with callback
 This query breaks up the keys into token ranges and queries each range in a separate thread.
 
 ```java
@@ -60,7 +101,7 @@ keyspace.prepareQuery(CF_STANDARD1)
     });
 ```
 
-# Counting number of columns in a response
+## Counting number of columns in a response
 
 Cassandra provides an API to count the number of columns in a reponse without returning the query data. &nbsp;This is not a constant time operation because Cassandra actually has to read the row and count the columns. &nbsp;This will be optimized in a future version.
 
@@ -87,7 +128,7 @@ if (!result.isEmpty()) {
 }
 ```
 
-# Query columns with prefix
+## Query columns with prefix
 
 Let's assume you have data that looks like this,
 ```java
@@ -112,7 +153,7 @@ OperationResult<ColumnList<String>> r = keyspace.prepareQuery(CF_STANDARD1)
     .execute();
 ```
 
-# Query for first 5 columns
+## Query for first 5 columns
 
 ```java
 OperationResult<ColumnList<String>> r = keyspace.prepareQuery(CF_STANDARD1)
@@ -121,7 +162,7 @@ OperationResult<ColumnList<String>> r = keyspace.prepareQuery(CF_STANDARD1)
     .execute();
 ```
 
-# Query for last N columns
+## Query for last N columns
 
 ```java
 OperationResult<ColumnList<String>> r = keyspace.prepareQuery(CF_STANDARD1)
@@ -130,7 +171,7 @@ OperationResult<ColumnList<String>> r = keyspace.prepareQuery(CF_STANDARD1)
     .execute();
 ```
 
-# Query for specific column names
+## Query for specific column names
 
 Use this type of column slice when you have fixed column names.
 

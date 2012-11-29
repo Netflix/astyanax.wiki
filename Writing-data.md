@@ -1,3 +1,4 @@
+
 # Inserting data into Cassandra
 
 Simple column update

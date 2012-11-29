@@ -9,7 +9,7 @@
 ** [[Chunked-Object-Store]]
 ** [[Reverse-Index-Search]]
 ** [[All-Rows-Query]]
-** [[Task-Scheduler]]
+** [[Message-Queue]]
 * [[Examples]]
 ** [[Create-keyspace-or-column-family]]
 ** [[Reading-Data]]

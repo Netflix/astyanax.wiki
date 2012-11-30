@@ -57,4 +57,65 @@ Next, schedule a task and give it a trigger.  This example shows how to create a
 
 ### Deleting a task
 
+### CRON Scheduling
+
+You can define this CronTrigger which uses the Quartz cron parser to determine the next execution time.
+```
+import java.text.ParseException;
+import java.util.Calendar;
+import java.util.Date;
+
+import org.quartz.CronExpression;
+
+import com.netflix.astyanax.recipes.scheduler.Trigger;
+
+public class CronTrigger extends AbstractTrigger {
+    
+    public static class Builder {
+        private CronTrigger trigger = new CronTrigger();
+        
+        public Builder withExpression(String expression) {
+            trigger.expression = expression;
+            return this;
+        }
+        
+        public CronTrigger build() {
+            trigger.setTriggerTime(trigger.getNextCronFromNow());
+            return trigger;
+        }
+    }
+    
+    private String expression;
+    
+    @Override
+    public Trigger nextTrigger() {
+        CronTrigger nextTrigger = new CronTrigger();
+        nextTrigger.expression     = expression;
+        nextTrigger.setTriggerTime(getNextCronFromNow());
+        nextTrigger.setExecutionCount(getExecutionCount() + 1);
+        return nextTrigger;
+    }
+
+    private long getNextCronFromNow() {
+        try {
+            Calendar cal = Calendar.getInstance();
+            Date currTime = cal.getTime();
+            CronExpression cronExpression = new CronExpression(expression);
+            return cronExpression.getNextValidTimeAfter(currTime).getTime();
+        } catch (ParseException e) {
+            throw new RuntimeException(e);
+        }
+    }
+    
+    public String getCrontab() {
+        return expression;
+    }
+
+    public void setCrontab(String crontab) {
+        this.expression = crontab;
+    }
+}
+
+```
+
 ### Reading task history

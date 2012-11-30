@@ -10,6 +10,7 @@
 ** [[Reverse-Index-Search]]
 ** [[All-Rows-Query]]
 ** [[Message-Queue]]
+** [[Task-Scheduler]]
 * Examples
 ** [[Create-keyspace-or-column-family]]
 ** [[Writing-Data]]

@@ -52,17 +52,17 @@ The MessageQueue API provides a convenience method that creates a metadata row w
 queue.createQueue();
 ```
 
-## Producing events
-Events may be inserted one at a time or in bulk.  Note that a row doesn't need to be locked when producing events.
+## Producing messages
+Messages may be inserted one at a time or in bulk.  Note that a row doesn't need to be locked when producing messages.
 
 ```
 MessageProducer producer = queue.createProducer();
 producer.sendMessage(new Message().setData("The quick brown fox jumped over the lazy cow"));
 ```
 
-## Consuming events
+## Consuming messages
 
-Events are consumed using the following sequence
+Messages are consumed using the following sequence
 1.  Lock a shard
 2.  Read N messages
 3.  Submit a single mutation which releases the lock, delete the messages, inserts a timeout message for each message. 

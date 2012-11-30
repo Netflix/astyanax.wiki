@@ -107,12 +107,12 @@ public class CronTrigger extends AbstractTrigger {
         }
     }
     
-    public String getCrontab() {
+    public String getExpression() {
         return expression;
     }
 
-    public void setCrontab(String crontab) {
-        this.expression = crontab;
+    public void setExpression(String expression) {
+        this.expression = expression;
     }
 }
 ```

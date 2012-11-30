@@ -115,7 +115,13 @@ public class CronTrigger extends AbstractTrigger {
         this.expression = crontab;
     }
 }
+```
 
+Here's an example of how to define a cron trigger that runs every 5 seconds
+```
+new CronTrigger.Builder()
+    .withExpression("*/5 * * * * ?")
+    .build()
 ```
 
 ### Reading task history

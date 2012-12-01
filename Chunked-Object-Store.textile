@@ -6,7 +6,7 @@ The column family is expected to have UTF8Type for both the key and comparator w
 
 ```java
 CREATE COLUMN FAMILY storage WITH comparator = UTF8Type AND key_validation_class=UTF8Type 
-```java
+```
 
 h3.  Creating a provider
 

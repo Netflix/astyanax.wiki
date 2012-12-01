@@ -1,5 +1,13 @@
 Storing large objects in cassandra has to be done carefully since it can cause excessive heap pressure and hot spots. Astyanax provides utility classes that address this issues by splitting up large objects into multiple keys and handles fetching them in random order to reduce hot spots.
 
+h3.  Creating the column family
+
+The column family is expected to have UTF8Type for both the key and comparator with BytesType for the default_validation_class.  The following CLI command can be used,
+
+```java
+CREATE COLUMN FAMILY storage WITH comparator = UTF8Type AND key_validation_class=UTF8Type 
+```java
+
 h3.  Creating a provider
 
 Before calling any of the read/write APIs you must first create a provider.  A basic cassandra chunked provider is provided with Astyanax.  You can write you own if you'd like to customize it further.

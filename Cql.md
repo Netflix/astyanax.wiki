@@ -38,34 +38,35 @@ CQL3 has a nice feature which lets you create a compound primary key consisting 
 For example,
 
 The following CQL command,
+```
 CREATE TABLE employees (empID int, deptID int, first_name varchar, last_name varchar, PRIMARY KEY (empID, deptID));
-
+```
 will create the column family 'employees' with key_validation_class=Int32Type and comparator CompositeType(UTF8Type,UTF8Type)
 
 The first component of the composite column represents 'deptID' and the second is the column/field name ('first_name' or 'last_name').
 
 So, the following insert command,
-
+```
 INSERT INTO employees (empID, deptID, first_name, last_name) VALUES ('111', '222', 'eran', 'landau');
-
+```
 will create two column under row key 111.
-
-<222, 'first_name'> = 'eran'
-<222, 'last_name'> = 'landau'
-
+```
+<222 : 'first_name'> = 'eran'
+<222 : 'last_name' > = 'landau'
+```
 When reading the data back Cassandra will hide the composite key implementation and will return a fairly simple response where the row key is the first part of the compound key and each row will contain only the string column names.  Note that cassandra will return a separate row for each unique compound key.  
 
 So, the following select command,
-
+```
 SELECT * FROM employees WHERE empId='111';
-
+```
 Will return a single row with key='111' and columns
-
+```
 empid=111
 deptid=222
 first_name=eran
 last_name=landau
-
+```
 Notice that although empid and deptid and not real columns in the storage layer cassandra will return them as distinct columns in the response.  Also, notice that cassandra stores all column names as lower case.
 
 You can use Astyanax to access a CQL3 row as follows

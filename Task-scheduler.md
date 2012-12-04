@@ -13,7 +13,7 @@ TODO
 ### Setting up the scheduler
 The first step to using the scheduler is to create a DistributedTaskScheduler instance.  
 
-```
+```java
 TaskScheduler scheduler = new DistributedTaskScheduler.Builder()
     .withBatchSize(5)
     .withKeyspace(keyspace)
@@ -25,7 +25,7 @@ TaskScheduler scheduler = new DistributedTaskScheduler.Builder()
  
 First, you must define a task processing class.
 
-```
+```java
 public class HelloWorldTask implements Task {
     @Override
     public void execute(TaskInfo task) {
@@ -36,7 +36,7 @@ public class HelloWorldTask implements Task {
 
 Next, schedule a task and give it a trigger.  This example shows how to create a task that will execute every hour starting from now and will repeat 5 times.  The scheduler will also keep a status history of every task execution.
 
-```
+```java
       scheduler.scheduleTask(
           new TaskInfo.Builder()
               .withKey("MyHelloWorld")
@@ -60,7 +60,7 @@ Next, schedule a task and give it a trigger.  This example shows how to create a
 ### CRON Scheduling
 
 You can define this CronTrigger which uses the Quartz cron parser to determine the next execution time.
-```
+```java
 import java.text.ParseException;
 import java.util.Calendar;
 import java.util.Date;
@@ -118,7 +118,7 @@ public class CronTrigger extends AbstractTrigger {
 ```
 
 Here's an example of how to define a cron trigger that runs every 5 seconds
-```
+```java
 new CronTrigger.Builder()
     .withExpression("*/5 * * * * ?")
     .build()

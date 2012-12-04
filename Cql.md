@@ -1,5 +1,3 @@
-## Overview
-
 ## Basic CQL
 CQL is the Cassandra equivalent to SQL but only supports a small subset of the SQL syntax.
 

@@ -19,7 +19,7 @@ The column format is a composite which takes advantage of the composite comparat
 This structure makes it possible to read both the lock columns and message in a single call to cassandra thereby reducing overhead.  All of the lock columns will be at the top of the response followed by the actual messages.
 
 ### Priority
-Priority makes it possible to inject high priority messages for processing.  
+Priority makes it possible to inject high priority messages for processing ahead of lower priority events.  When using priorities it is important to understand that due to limitations of the queue data model high priority tasks cannot be scheduled for delayed execution.  Only priority 0 messages may be scheduled for delayed execution.  Also, the timeout event for a high priority event will be scheduled at priority 0 and will therefore loose it's high priority should the event processing time out.
 
 ### TimeUUID
 TimeUUID provides both uniqueness and sorting by time of messages in the queue.  For lock columns it is primarily used to guarantee unique ids for clients trying to take the lock.  Time ordering provides both FIFO like semantics as well as delayed message execution.

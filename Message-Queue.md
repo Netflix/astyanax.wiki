@@ -98,5 +98,5 @@ queue.deleteMessage(messageId);
 The call to produce a message returns a message id that may be used to read the message from the queue without having to consume it from the queue first.  
 ```java
 String messageId = producer.sendMessage(new Message().setData("The quick brown fox jumped over the lazy cow"));
-Message queue.readMessage(messageId);
+Message message = queue.readMessage(messageId);
 ```

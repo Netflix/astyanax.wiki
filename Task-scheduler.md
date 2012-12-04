@@ -11,7 +11,7 @@ TODO
 ## Examples
 
 ### Setting up the scheduler
-The first step to using the scheduler is to create a DistributedTaskScheduler instance.  
+The first step to using the scheduler is to create a DistributedTaskScheduler instance.  The keyspace client is assumed to already have been created.  
 
 ```java
 TaskScheduler scheduler = new DistributedTaskScheduler.Builder()
@@ -21,6 +21,12 @@ TaskScheduler scheduler = new DistributedTaskScheduler.Builder()
     .build();
 ```
 
+### Creating the column families
+Once the TaskScheduler instance has been set up you can call .create() to create the proper column families (there will be 3) to be used by the scheduler.  You only need to call this once when you set up your scheduler for the first time. 
+
+```java
+scheduler.create();
+```
 ### Scheduling a task
  
 First, you must define a task processing class.

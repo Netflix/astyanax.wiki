@@ -18,7 +18,7 @@
 ** [[Working-with-counter-columns]]
 ** [[Composite-Columns]]
 ** [[Entity-Mapping]]
-** [[CQL]]
+** [[CQL-and-CQL3]]
 ** [[Customizing-calls]]
 * "Javadoc":http://netflix.github.com/astyanax/javadoc/
 * [[Utilities]]

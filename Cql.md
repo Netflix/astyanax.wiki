@@ -54,7 +54,7 @@ will create two column under row key 111.
 <222 : 'first_name'> = 'eran'
 <222 : 'last_name' > = 'landau'
 ```
-When reading the data back Cassandra will hide the composite key implementation and will return a fairly simple response where the row key is the first part of the compound key and each row will contain only the string column names.  Note that cassandra will return a separate row for each unique compound key.  
+When reading the data back Cassandra will hide the compound key implementation and will return a simple response where the row key is the first part of the compound key and each row will contain only the string column names.  Note that cassandra will return a separate row for each unique compound key.  
 
 So, the following select command,
 ```
@@ -67,7 +67,7 @@ deptid=222
 first_name=eran
 last_name=landau
 ```
-Notice that although empid and deptid and not real columns in the storage layer cassandra will return them as distinct columns in the response.  Also, notice that cassandra stores all column names as lower case.
+Notice that although empid and deptid are not real columns in the storage layer cassandra will return them as distinct columns in the response.  Also, notice that cassandra stores all column names as lower case.
 
 You can use Astyanax to access a CQL3 row as follows
 

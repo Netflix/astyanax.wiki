@@ -41,7 +41,7 @@ The following CQL command,
 ```
 CREATE TABLE employees (empID int, deptID int, first_name varchar, last_name varchar, PRIMARY KEY (empID, deptID));
 ```
-will create the column family 'employees' with key_validation_class=Int32Type and comparator CompositeType(UTF8Type,UTF8Type)
+will create the column family 'employees' with key_validation_class=Int32Type and comparator CompositeType(Int32Type,UTF8Type)
 
 The first component of the composite column represents 'deptID' and the second is the column/field name ('first_name' or 'last_name').
 

@@ -33,7 +33,7 @@ try {
 
 ## CQL3 and compound keys
 
-CQL3 has a nice feature which lets you create a compound primary key consisting of multiple fields.  Under the hood cassandra uses the first field of the compound key as the row key with the final fields making up a composite column that has the field name (as a string) as the last part of the composite.  
+CQL3 has a nice feature which lets you create a compound primary key consisting of multiple fields.  Under the hood cassandra uses the first field of the compound key as the row key with the subsequent fields making up a composite column that has the field name (as a string) as the last part of the composite.  
 
 For example,
 

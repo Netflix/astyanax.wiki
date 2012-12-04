@@ -33,7 +33,7 @@ State is used by the locking algorithm.
 The first step to using the queue is to create a MessageQueue instance.  Multiple producers and consumers may be created from a single MessageQueue instance.  
 
 The following example shows how to create a message queue with 50 rolling time shards of 30 seconds and 20 concurrency shards within each time shard.  That's a total of 1000 rows being used by the message queue.   Notice that the message queue uses a keyspace client that was previously created.
-```
+```java
 CountingQueueStats stats  = new CountingQueueStats();
 MessageQueue queue = new ShardedDistributedMessageQueue.Builder()
     .withConsistencyLevel(ConsistencyLevel.CL_QUORUM)
@@ -48,19 +48,21 @@ MessageQueue queue = new ShardedDistributedMessageQueue.Builder()
 
 ### Create the queue
 The MessageQueue API provides a convenience method that creates a metadata row within the same column family as the shards which other clients can read to get the queue configuration (mainly number of shards).  
-```
+```java
 queue.createQueue();
 ```
 
 ### Producing messages
 Messages may be inserted one at a time or in bulk.  Note that a row doesn't need to be locked when producing messages.
 
-```
+```java
 MessageProducer producer = queue.createProducer();
-producer.sendMessage(new Message().setData("The quick brown fox jumped over the lazy cow"));
+String messageId = producer.sendMessage(new Message().setData("The quick brown fox jumped over the lazy cow"));
 ```
 
 ### Consuming messages
+
+Messages may be consumed in arbitrary batch sizes.  The current implementation will attempt to read up to batchSize messages from the most recent shards while frequently checking older shards for lingering messages.  Once consumed the messages must back acknowledged so that the timeout event may be cancelled.
 
 Messages are consumed using the following sequence
 1.  Lock a shard
@@ -70,7 +72,7 @@ Messages are consumed using the following sequence
 5.  ACK the message by deleting the timeout column
 
 The following example reads a block of up to 100 messages and acks the entire set with one call.  Messages can be ack'd individually as well.
-```
+```java
 Collection<Message> messages = null;
 try {
     messages = consumer.readMessages(100);
@@ -83,4 +85,18 @@ finally {
     if (messages != null) 
         consumer.ackMessage(messages);
 }
+```
+
+### Deleting messages
+The call to produce a message returns a message id that may be used to remove the message from the queue without having to consume it from the queue first.  
+```java
+String messageId = producer.sendMessage(new Message().setData("The quick brown fox jumped over the lazy cow"));
+queue.deleteMessage(messageId);
+```
+
+### Reading a message without consuming
+The call to produce a message returns a message id that may be used to read the message from the queue without having to consume it from the queue first.  
+```java
+String messageId = producer.sendMessage(new Message().setData("The quick brown fox jumped over the lazy cow"));
+Message queue.readMessage(messageId);
 ```

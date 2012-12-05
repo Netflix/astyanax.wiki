@@ -37,7 +37,8 @@ For example,
 
 The following CQL command,
 ```
-CREATE TABLE employees (empID int, deptID int, first_name varchar, last_name varchar, PRIMARY KEY (empID, deptID));
+CREATE TABLE employees (empID int, deptID int, 
+first_name varchar, last_name varchar, PRIMARY KEY (empID, deptID));
 ```
 will create the column family 'employees' with key_validation_class=Int32Type and comparator CompositeType(Int32Type,UTF8Type)
 
@@ -45,7 +46,8 @@ The first component of the composite column represents 'deptID' and the second i
 
 So, the following insert command,
 ```
-INSERT INTO employees (empID, deptID, first_name, last_name) VALUES ('111', '222', 'eran', 'landau');
+INSERT INTO employees (empID, deptID, first_name, last_name) 
+VALUES ('111', '222', 'eran', 'landau');
 ```
 will create two column under row key 111.
 ```

@@ -99,7 +99,8 @@ withAstyanaxConfiguration(
 OperationResult<CqlResult<Integer, String>> result;
 result = keyspace
     .prepareQuery(CQL3_CF)
-    .withCql("CREATE TABLE employees (empID int, deptID int, first_name varchar, last_name varchar, PRIMARY KEY (empID, deptID));")
+    .withCql("CREATE TABLE employees (empID int, deptID int, first_name varchar, 
+              last_name varchar, PRIMARY KEY (empID, deptID));")
     .execute();
 ```
 
@@ -108,7 +109,8 @@ result = keyspace
 ```java
 result = keyspace
         .prepareQuery(CQL3_CF)
-        .withCql("INSERT INTO employees (empID, deptID, first_name, last_name) VALUES ('111', '222', 'eran', 'landau');")
+        .withCql("INSERT INTO employees (empID, deptID, first_name, last_name) 
+                  VALUES ('111', '222', 'eran', 'landau');")
         .execute();
 ```
 ### Reading data

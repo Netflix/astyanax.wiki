@@ -62,6 +62,34 @@ String messageId = producer.sendMessage(new Message().setData("The quick brown f
 
 ### Consuming messages
 
+#### Using the message dispatcher
+
+MessageQueueDispatcher provides a basic implementation of threads reading from the queue and processing messages from a thread pool
+
+```java
+MessageQueueDispatcher dispatcher = new MessageQueueDispatcher.Builder()
+    .withBatchSize(5)
+    .withCallback(new Function<Message, Boolean>() {
+        @Override
+        public synchronized Boolean apply(Message message) {
+            // Return true to 'ack' the message
+            // Return false to not 'ack' which will result in the message timing out 
+            // Throw any exception to put the message into a poison queue
+            return true;
+        }
+     })
+     .withMessageQueue(scheduler)
+     .withConsumerCount(1)
+     .withThreadCount(2)
+     .build();
+
+dispatcher.start();
+
+dispatcher.stop();
+```
+
+#### Consuming messages manually
+
 Messages may be consumed in arbitrary batch sizes.  The current implementation will attempt to read up to batchSize messages from the most recent shards while frequently checking older shards for lingering messages.  Once consumed the messages must back acknowledged so that the timeout event may be cancelled.
 
 Messages are consumed using the following sequence

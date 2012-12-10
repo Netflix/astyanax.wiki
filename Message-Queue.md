@@ -46,8 +46,15 @@ MessageQueue queue = new ShardedDistributedMessageQueue.Builder()
     .build();
 ```
 
+### Creating the column families
+As a convenience the API provides a method to create the underlying column families used by the recipe.
+```java
+queue.createStorage();
+```
+
 ### Create the queue
-The MessageQueue API provides a convenience method that creates a metadata row within the same column family as the shards which other clients can read to get the queue configuration (mainly number of shards).  
+'Creating' the queue adds metadata to the queue column family which can be used by other clients to determine the number of shards and other queue parameters.  Call this only once when setting up the queue.
+ 
 ```java
 queue.createQueue();
 ```
@@ -57,7 +64,7 @@ Messages may be inserted one at a time or in bulk.  Note that a row doesn't need
 
 ```java
 MessageProducer producer = queue.createProducer();
-String messageId = producer.sendMessage(new Message().setData("The quick brown fox jumped over the lazy cow"));
+String messageId = producer.sendMessage(new Message().addParameter("data", "Hello world!"));
 ```
 
 ### Consuming messages
@@ -85,7 +92,25 @@ MessageQueueDispatcher dispatcher = new MessageQueueDispatcher.Builder()
 
 dispatcher.start();
 
+// When ready to shut down call
 dispatcher.stop();
+```
+
+Instead of using the default Function provided to the message dispatcher it is also possible to specify a specific handler class.  When a message is processed the dispatcher will create an instance of this class and pass the message as a parameter.
+
+```java
+public class HelloWorldFunction implements Function<Message, Boolean>{
+    @Override
+    public Boolean apply(@Nullable Message input) {
+        System.out.println("Hello world!");
+        return true;
+    }
+}
+
+Message m = new Message()
+    .setKey("HelloWorld")
+    .setTaskClass(HelloWorldFunction.class.getCanonicalName())
+String messageId = producer.sendMessage(m);
 ```
 
 #### Consuming messages manually
@@ -128,3 +153,25 @@ The call to produce a message returns a message id that may be used to read the 
 String messageId = producer.sendMessage(new Message().setData("The quick brown fox jumped over the lazy cow"));
 Message message = queue.readMessage(messageId);
 ```
+
+## Storing messages with lookup key
+Sometimes its nice to be able to assign a key to messages in the queue.  This provides the ability to check if a recurring task already exists in the queue and to be able to read/cancel a message without having to know the specific message id (which depends on the execution time and shard).  Keep in mind that using a lookup key adds additional overhead since that information must be maintained in a separate column family that is updated or accessed for each operation.
+
+The following code will enqueue an event that has key "HelloWorld"
+```java
+MessageProducer producer = queue.createProducer();
+String messageId = producer.sendMessage(new Message()
+   .setKey("HelloWorld")
+   .addParameter("data", "Hello world!"));
+```
+
+It is now possible to access the event by key instead of the messageId
+```java
+Message message = scheduler.readMessageByKey("HelloWorld");
+```
+
+You can also delete the message by key.  This will delete the lookup as well as the queue event.
+```java
+scheduler.deleteMessageByKey("HelloWorld");
+```
+

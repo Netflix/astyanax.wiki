@@ -177,13 +177,97 @@ scheduler.deleteMessageByKey("HelloWorld");
 
 ## Triggers
 
+### Run once trigger
+
+To run once either don't specify a trigger or specify a RunOnceTrigger
+
+```java
+Message m = new Message()
+    .setTrigger(new RunOnceTrigger.Builder()
+        .withDelay(10, TimeUnit.MINUTES)
+        .build()
+     );
+```
+
 ### Delayed / Repeating trigger
 
 ```java
 Message m = new Message()
     .setTrigger(new RepeatingTrigger.Builder()
-    .withDelay(10, TimeUnit.MINUTES)
-    .withInterval(10,  TimeUnit.MINUTES)
-    .withRepeatCount(5)
-    .build());
+        .withDelay(10, TimeUnit.MINUTES)
+        .withInterval(10,  TimeUnit.MINUTES)
+        .withRepeatCount(5)
+        .build()
+     );
 ```
+
+### CRON Trigger
+
+You can define this CronTrigger which uses the Quartz cron parser to determine the next execution time.
+
+```java
+import java.text.ParseException;
+import java.util.Calendar;
+import java.util.Date;
+
+import org.quartz.CronExpression;
+
+import com.netflix.astyanax.recipes.scheduler.Trigger;
+
+public class CronTrigger extends AbstractTrigger {
+    
+    public static class Builder {
+        private CronTrigger trigger = new CronTrigger();
+        
+        public Builder withExpression(String expression) {
+            trigger.expression = expression;
+            return this;
+        }
+        
+        public CronTrigger build() {
+            trigger.setTriggerTime(trigger.getNextCronFromNow());
+            return trigger;
+        }
+    }
+    
+    private String expression;
+    
+    @Override
+    public Trigger nextTrigger() {
+        CronTrigger nextTrigger = new CronTrigger();
+        nextTrigger.expression     = expression;
+        nextTrigger.setTriggerTime(getNextCronFromNow());
+        nextTrigger.setExecutionCount(getExecutionCount() + 1);
+        return nextTrigger;
+    }
+
+    private long getNextCronFromNow() {
+        try {
+            Calendar cal = Calendar.getInstance();
+            Date currTime = cal.getTime();
+            CronExpression cronExpression = new CronExpression(expression);
+            return cronExpression.getNextValidTimeAfter(currTime).getTime();
+        } catch (ParseException e) {
+            throw new RuntimeException(e);
+        }
+    }
+    
+    public String getExpression() {
+        return expression;
+    }
+
+    public void setExpression(String expression) {
+        this.expression = expression;
+    }
+}
+```
+
+Here's an example of how to define a cron trigger that runs every 5 seconds
+```java
+Message m = new Message()
+    .setTrigger(new CronTrigger.Builder()
+        .withExpression("*/5 * * * * ?")
+        .build()
+    );
+```
+

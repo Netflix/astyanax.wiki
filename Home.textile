@@ -20,8 +20,7 @@ Astyanax implements a set of common cassandra use casses as recipes.
 |[[Chunked-Object-Store]]| Optimizes chunking and parallel upload and download of large files.  Reduces heap pressure caused by storing very large objects that are accessed with high concurrency. |
 |[[Reverse-Index-Search]]| |
 |[[All-Rows-Query]]| Iterate through all rows in a single column family by properly parallelizing and paginating. |
-|[[Message-Queue]]| Experimental message queue |
-|[[Task-Scheduler]]| Quartz like task scheduler built on top of the message-queue |
+|[[Message-Queue]]| Experimental message queue.  The queue supports triggers for recurring events. |
 
 h2. Examples
 

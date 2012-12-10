@@ -175,3 +175,15 @@ You can also delete the message by key.  This will delete the lookup as well as 
 scheduler.deleteMessageByKey("HelloWorld");
 ```
 
+## Triggers
+
+### Delayed / Repeating trigger
+
+```java
+Message m = new Message()
+    .setTrigger(new RepeatingTrigger.Builder()
+    .withDelay(10, TimeUnit.MINUTES)
+    .withInterval(10,  TimeUnit.MINUTES)
+    .withRepeatCount(5)
+    .build());
+```

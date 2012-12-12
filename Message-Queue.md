@@ -3,30 +3,6 @@
 ## Overview
 This recipe uses cassandra to implement a a durable message queue.  The implementation uses a combination of the distributed row lock recipe and two layers of sharding (yes sharding) to achieve a high throughput durable queue.  Sharding solves two problems.  The first is a time based rolling shard where at any given time most of the traffic is going to one shard.  The reason for this is to minimize the impact of a growing wide row and to allow compaction to clean up.  This is a rolling (i.e. mod) shard to avoid having to go back and check any old shards that may contain data.   The second layer of sharding is meant to distribute load across the cluster.  This mitigates hot spots and also reduces lock contention where there are multiple client.
 
-## Data Model
-
-Each shard is implemented as a separate wide row with the shard name as the row key and columns representing items in the queue.
-
-The row key format is {QueueName}:{RollingTimeShard}:{ConcurrencyShard}.  
-
-The column format is a composite which takes advantage of the composite comparator type sorted to achieve several key features.  The structure is {MessageType}{Priority}{TimeUUID}{State}.
-
-### MessageType
-* Metadata (0) - Metadata is used to store any queue configuration information and to notify clients of configuration changes (this ins't implemented yet)
-* Lock (1) - Row lock columns exist on the same row to take advantage of row level isolation and to reduce having to make separate calls for releasing the lock and updating the queue.
-* Message (2) - This is the actual message.  
-
-This structure makes it possible to read both the lock columns and message in a single call to cassandra thereby reducing overhead.  All of the lock columns will be at the top of the response followed by the actual messages.
-
-### Priority
-Priority makes it possible to inject high priority messages for processing ahead of lower priority events.  When using priorities it is important to understand that due to limitations of the queue data model high priority tasks cannot be scheduled for delayed execution.  Only priority 0 messages may be scheduled for delayed execution.  Also, the timeout event for a high priority event will be scheduled at priority 0 and will therefore loose it's high priority should the event processing time out.
-
-### TimeUUID
-TimeUUID provides both uniqueness and sorting by time of messages in the queue.  For lock columns it is primarily used to guarantee unique ids for clients trying to take the lock.  Time ordering provides both FIFO like semantics as well as delayed message execution.
-
-### State
-State is used by the locking algorithm.
-
 ## Examples
 
 ### Creating a message queue client
@@ -270,4 +246,28 @@ Message m = new Message()
         .build()
     );
 ```
+
+## Data Model
+
+Each shard is implemented as a separate wide row with the shard name as the row key and columns representing items in the queue.
+
+The row key format is {QueueName}:{RollingTimeShard}:{ConcurrencyShard}.  
+
+The column format is a composite which takes advantage of the composite comparator type sorted to achieve several key features.  The structure is {MessageType}{Priority}{TimeUUID}{State}.
+
+### MessageType
+* Metadata (0) - Metadata is used to store any queue configuration information and to notify clients of configuration changes (this ins't implemented yet)
+* Lock (1) - Row lock columns exist on the same row to take advantage of row level isolation and to reduce having to make separate calls for releasing the lock and updating the queue.
+* Message (2) - This is the actual message.  
+
+This structure makes it possible to read both the lock columns and message in a single call to cassandra thereby reducing overhead.  All of the lock columns will be at the top of the response followed by the actual messages.
+
+### Priority
+Priority makes it possible to inject high priority messages for processing ahead of lower priority events.  When using priorities it is important to understand that due to limitations of the queue data model high priority tasks cannot be scheduled for delayed execution.  Only priority 0 messages may be scheduled for delayed execution.  Also, the timeout event for a high priority event will be scheduled at priority 0 and will therefore loose it's high priority should the event processing time out.
+
+### TimeUUID
+TimeUUID provides both uniqueness and sorting by time of messages in the queue.  For lock columns it is primarily used to guarantee unique ids for clients trying to take the lock.  Time ordering provides both FIFO like semantics as well as delayed message execution.
+
+### State
+State is used by the locking algorithm.
 

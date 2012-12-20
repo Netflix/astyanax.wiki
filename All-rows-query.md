@@ -17,7 +17,7 @@ boolean result = new AllRowsReader.Builder<String, String>(keyspace, CF_STANDARD
 
 ```java
 boolean result = new AllRowsReader.Builder<String, String>(keyspace, CF_STANDARD1)
-        .withColumnSlice(null, null, false, 0)
+        .withColumnRange(null, null, false, 0)
         .forEachRow(new Function<Row<String, String>, Boolean>() {
             @Override
             public Boolean apply(@Nullable Row<String, String> row) {

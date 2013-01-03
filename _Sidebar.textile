@@ -16,7 +16,8 @@
 ** [[Reading-Data]]
 ** [[Working-with-counter-columns]]
 ** [[Composite-Columns]]
-** [[Entity-Mapping]]
+** [[Entity-Mapping]] (Deprecated)
+** [[Entity-persister]]
 ** [[CQL-and-CQL3]]
 ** [[Customizing-calls]]
 * "Javadoc":http://netflix.github.com/astyanax/javadoc/

@@ -1,3 +1,5 @@
+**_This is deprecated. please check out new implementation at "com.netflix.astyanax.entitystore"._**
+
 Astyanax provides a basic entity mapping layer.
 
 ## Basics

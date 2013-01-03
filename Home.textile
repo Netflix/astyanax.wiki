@@ -30,6 +30,5 @@ h2. Examples
 |[[Reading-Data]]| |
 |[[Working-with-counter-columns]]| |
 |[[Composite-Columns]]| |
-|[[Entity-Mapping]]| |
 |[[Entity-Persister]]| |
 |[[Customizing-calls]]| |

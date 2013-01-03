@@ -31,4 +31,5 @@ h2. Examples
 |[[Working-with-counter-columns]]| |
 |[[Composite-Columns]]| |
 |[[Entity-Mapping]]| |
+|[[Entity-Persister]]| |
 |[[Customizing-calls]]| |

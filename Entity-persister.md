@@ -1,4 +1,5 @@
-Astyanax provides entity persister APIs that is similar to Java Persistence API (JPA). Please check out "com.netflix.astyanax.entitystore" package. it replaces the now-deprecated "com.netflix.astyanax.mapping" implementation.
+Astyanax provides entity persister APIs that is similar to Java Persistence API (JPA). Please check out "com.netflix.astyanax.entitystore" package. 
+
 
 Here is a simple code example
 ```java

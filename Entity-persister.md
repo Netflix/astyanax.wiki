@@ -1,7 +1,7 @@
 Astyanax provides entity persister APIs that is similar to Java Persistence API (JPA). Please check out "com.netflix.astyanax.entitystore" package. 
 
+Here is sample code snippet from [DefaultEntityManagerTest.java](https://github.com/Netflix/astyanax/blob/master/src/test/java/com/netflix/astyanax/entitystore/DefaultEntityManagerTest.java)
 
-Here is a simple code example
 ```java
 final String id = "foo";
 final SampleEntity origEntity = createRandomEntity(id);

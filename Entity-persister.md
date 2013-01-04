@@ -3,6 +3,7 @@ Astyanax provides entity persister APIs that is similar to Java Persistence API 
 # Quick notes
 * entity class must be annotated with @javax.persistence.Entity
 * column name cannot contain dot (.) char, which is reserved separator for nested structure
+* column name will be normalized to lower cases when writing to cassandra. In another word, column name is case insensitive.
 
 # Basic put/get/delete opeations
 Here is sample code snippet from [DefaultEntityManagerTest.java](https://github.com/Netflix/astyanax/blob/master/src/test/java/com/netflix/astyanax/entitystore/DefaultEntityManagerTest.java)

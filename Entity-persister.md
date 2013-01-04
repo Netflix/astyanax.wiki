@@ -23,10 +23,10 @@ SampleEntity getEntity = entityPersister.get(id);
 entityPersister.delete(id);
 ```
 
-# custom @Serializer annotation
+# Explicit @Serializer annotation
 
 By default (without @Serializer annotation), astyanax will automatically infer the Serializer type based on entity field's java type. Here are the following inference types supported by entity persister.
-* basic java data types (both primitive and wrapper): byte, short, int, long, boolean, float, double
+* basic java types (both primitive and wrapper): byte, short, int, long, boolean, float, double
 * String, byte[], Date, UUID
 
 If you have a field that requires custom Serializer, you can specify it with the @Serializer annotation. Here is the code snippet from [SampleEntity.java](https://github.com/Netflix/astyanax/blob/master/src/test/java/com/netflix/astyanax/entitystore/SampleEntity.java)

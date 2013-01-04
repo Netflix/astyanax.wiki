@@ -40,21 +40,6 @@ public class SampleEntity {
 		}
 		
 		@Override
-		public boolean equals(Object obj) {
-			if (this == obj)
-				return true;
-			if (obj == null)
-				return false;
-			if (getClass() != obj.getClass())
-				return false;
-			Foo other = (Foo) obj;
-			if(i == other.i && s.equals(other.s))
-				return true;
-			else
-				return false;
-		}
-		
-		@Override
 		public String toString() {		
 			try {
 				JSONObject jsonObj = new JSONObject();
@@ -74,38 +59,43 @@ public class SampleEntity {
 				throw new RuntimeException("failed to construct JSONObject for toString", e);
 			}			
 		}
+
+		...
 	}
 	
 	public static class FooSerializer extends AbstractSerializer<Foo> {
 		
-	    private static final String UTF_8 = "UTF-8";
-	    private static final Charset charset = Charset.forName(UTF_8);
-	    private static final FooSerializer instance = new FooSerializer();
+		private static final String UTF_8 = "UTF-8";
+		private static final Charset charset = Charset.forName(UTF_8);
+		private static final FooSerializer instance = new FooSerializer();
 
-	    public static FooSerializer get() {
-	        return instance;
-	    }
+		public static FooSerializer get() {
+			return instance;
+		}
 
-	    @Override
-	    public ByteBuffer toByteBuffer(Foo obj) {
-	        if (obj == null) {
-	            return null;
-	        }
-	        return ByteBuffer.wrap(obj.toString().getBytes(charset));
-	    }
+		@Override
+		public ByteBuffer toByteBuffer(Foo obj) {
+			if (obj == null) {
+				return null;
+			}
+			return ByteBuffer.wrap(obj.toString().getBytes(charset));
+		}
 
-	    @Override
-	    public Foo fromByteBuffer(ByteBuffer byteBuffer) {
-	        if (byteBuffer == null) {
-	            return null;
-	        }
-	        return Foo.fromString(charset.decode(byteBuffer).toString());
-	    }
+		@Override
+		public Foo fromByteBuffer(ByteBuffer byteBuffer) {
+			if (byteBuffer == null) {
+				return null;
+			}
+			return Foo.fromString(charset.decode(byteBuffer).toString());
+		}
+
+		...
 	}
 
 	@Column(name="FOO")
 	@Serializer(FooSerializer.class)
 	private Foo foo;
+	...
 }
 ```
 

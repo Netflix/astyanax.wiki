@@ -1,5 +1,9 @@
 Astyanax provides entity persister APIs that is similar to Java Persistence API (JPA). Please check out "com.netflix.astyanax.entitystore" package. 
 
+# Quick notes
+* entity class must be annotated with @javax.persistence.Entity
+* column name cannot contain dot (.) char, which is reserved separator for nested structure
+
 # Basic put/get/delete opeations
 Here is sample code snippet from [DefaultEntityManagerTest.java](https://github.com/Netflix/astyanax/blob/master/src/test/java/com/netflix/astyanax/entitystore/DefaultEntityManagerTest.java)
 

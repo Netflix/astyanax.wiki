@@ -41,9 +41,10 @@ public class SampleEntity {
 		public String s;
 		...
 	}
-	
+	...
 	@Column(name="BAR")
 	private Bar bar;
+	...
 }
 ```
 

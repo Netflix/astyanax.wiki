@@ -22,6 +22,30 @@ entityPersister.put(origEntity);
 SampleEntity getEntity = entityPersister.get(id);
 entityPersister.delete(id);
 ```
+# Nested entity
+
+* We support nested structure. column name will be concatenated by "." char. That's why dot char is invalid in @Column name annotation. 
+* Nested type must also be annotated with @Entity just like the root type. But the difference is that nested type doesn't need @Id field/annotation. 
+* Nesting can be any arbitrary level deep.
+
+Here is the code snippet from [SampleEntity.java](https://github.com/Netflix/astyanax/blob/master/src/test/java/com/netflix/astyanax/entitystore/SampleEntity.java). When SampleEntity is written to cassandra. There will be two columns of "bar.i" and "bar.s".
+
+```java
+@Entity
+public class SampleEntity {
+	@Entity
+	public static class Bar {		
+		@Column(name="i")
+		public int i;
+		@Column(name="s")
+		public String s;
+		...
+	}
+	
+	@Column(name="BAR")
+	private Bar bar;
+}
+```
 
 # Explicit @Serializer annotation
 

@@ -133,6 +133,9 @@ for (Row<Integer, String> row : result.getResult().getRows()) {
 
 ```
 
+## Prepared CQL
+Coming soon ..
+
 ## Gotchas 
 
 * You cannot define dynamic column names.  All columns must be defined in the schema.

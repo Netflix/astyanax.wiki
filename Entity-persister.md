@@ -1,7 +1,9 @@
 Astyanax provides entity persister APIs that is similar to Java Persistence API (JPA). Please check out "com.netflix.astyanax.entitystore" package. 
 
 # Quick notes
-* entity class must be annotated with @javax.persistence.Entity
+* we uses annotations from javax.persistence package
+* entity class must be annotated with @Entity
+* field with @Id annotation will be written as rowKey in cassandra data model. If the same field can also have @Column annotation, then it will also be written as a column redundantly.
 * column name cannot contain dot (.) char, which is reserved separator for nested structure
 * column name will be normalized to lower cases when writing to cassandra. In another word, column name is case insensitive.
 

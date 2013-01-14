@@ -134,7 +134,24 @@ for (Row<Integer, String> row : result.getResult().getRows()) {
 ```
 
 ## Prepared CQL
-Coming soon ..
+
+Support for prepared CQL statements builds on top of the existing CQL API.  Simply provide a parameterized CQL statement to withCql() and then specify parameter values by chaining .asPreparedStatement().  Note that parameter types aren't checked in the client and values must be provided in the correct order.
+
+Astyanax will internally track prepared CQL statement id's on each connection by maintaining a map between the CQL statement and the ID returned from cassandra.  This makes it possible to support prepared CQL when using a connection pool.  There may be additional latency when a CQL statement is first used on a connection since it requires an additional call to Cassandra.
+
+```java
+final String INSERT_STATEMENT = "INSERT INTO employees (empID, deptID, first_name, last_name) VALUES (?, ?, ?, ?);";
+
+result = keyspace
+        .prepareQuery(CQL3_CF)
+            .withCql(INSERT_STATEMENT)
+        .asPreparedStatement()
+            .withIntegerValue(222)
+            .withIntegerValue(333)
+            .withStringValue("Netta")
+            .withStringValue("Landau")
+        .execute();
+```
 
 ## Gotchas 
 

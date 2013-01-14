@@ -14,16 +14,16 @@ Here is sample code snippet from [DefaultEntityManagerTest.java](https://github.
 ```java
 final String id = "foo";
 final SampleEntity origEntity = createRandomEntity(id);
-final EntityManager<SampleEntity, String> entityPersister = 
+final EntityManager<SampleEntity, String> entityManager = 
 	new DefaultEntityManager.Builder<SampleEntity, String>()
 	.withEntityType(SampleEntity.class)
 	.withKeyspace(keyspace)
 	.withColumnFamily(CF_SAMPLE_ENTITY)
 	.build();
 
-entityPersister.put(origEntity);
-SampleEntity getEntity = entityPersister.get(id);
-entityPersister.delete(id);
+entityManager.put(origEntity);
+SampleEntity getEntity = entityManager.get(id);
+entityManager.delete(id);
 ```
 # Nested entity
 
@@ -131,4 +131,3 @@ public class SampleEntity {
 	...
 }
 ```
-

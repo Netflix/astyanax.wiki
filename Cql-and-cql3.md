@@ -148,8 +148,8 @@ result = keyspace
         .asPreparedStatement()
             .withIntegerValue(222)
             .withIntegerValue(333)
-            .withStringValue("Netta")
-            .withStringValue("Landau")
+            .withStringValue("Eric")
+            .withStringValue("Cartman")
         .execute();
 ```
 

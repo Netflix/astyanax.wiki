@@ -69,39 +69,40 @@ public class IdSerializer extends AbstractSerializer<Id> {
    private static final Charset charset = Charset.forName(UTF_8);
    private static final IdSerializer instance = new IdSerializer();
 
-@Override
-public ByteBuffer toByteBuffer(Id obj) {
-   if (obj == null) {
-      return null;
+   @Override
+   public ByteBuffer toByteBuffer(Id obj) {
+      if (obj == null) {
+         return null;
+      }
+      return ByteBuffer.wrap(obj.toString().getBytes(charset));
    }
-   return ByteBuffer.wrap(obj.toString().getBytes(charset));
-}
 
-@Override
-public Id fromByteBuffer(ByteBuffer byteBuffer) {
-   if (byteBuffer == null) {
-      return null;
+   @Override  
+   public Id fromByteBuffer(ByteBuffer byteBuffer) {
+      if (byteBuffer == null) {
+         return null;
+      }
+      return IdUtils.toId(charset.decode(byteBuffer).toString());
    }
-   return IdUtils.toId(charset.decode(byteBuffer).toString());
-}
 
-@Override
-public ComparatorType getComparatorType() {
-   return ComparatorType.UTF8TYPE;
-}
+   @Override
+   public ComparatorType getComparatorType() {
+      return ComparatorType.UTF8TYPE;
+   }
 
-@Override
-public ByteBuffer fromString(String str) {
-   return UTF8Type.instance.fromString(str);
-}
+   @Override
+   public ByteBuffer fromString(String str) {
+      return UTF8Type.instance.fromString(str);
+   }
 
-@Override
-public String getString(ByteBuffer byteBuffer) {
-   return UTF8Type.instance.getString(byteBuffer);
-}
+   @Override
+   public String getString(ByteBuffer byteBuffer) {
+      return UTF8Type.instance.getString(byteBuffer);
+   }
 
-public static IdSerializer get() {
-   return instance;
-}
+   public static IdSerializer get() {
+      return instance;
+   }
 }
 ```
+

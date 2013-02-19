@@ -20,7 +20,7 @@ public class MyBean {
 }
 ```
 
-Once you have an annotated bean, use the {{Mapping}} class to manage the mapping:
+Once you have an annotated bean, use the EntityManager to store and retrieve beans of that type:
 
 ```java
 EntityManager<V, String> em = new DefaultEntityManager.Builder<MyBean, String>()

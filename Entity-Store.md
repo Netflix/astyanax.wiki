@@ -28,7 +28,7 @@ EntityManager<V, String> em = new DefaultEntityManager.Builder<MyBean, String>()
    .withKeyspace(keyspace)
    .withColumnFamily(columnFamily)
    .build();
-    ...
+
 // reading into a bean
 MyBean entity = em.get(id);
 

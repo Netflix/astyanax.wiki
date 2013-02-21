@@ -38,18 +38,13 @@ public class FooEntity {
 ```
 
 * DefaultEntityManager Builder
+```java
 		EntityManager<FooEntity, String> entityPersister = new DefaultEntityManager.Builder<FooEntity, String>()
 				.withEntityType(FooEntity.class)
 				.withKeyspace(keyspace)
 				.withColumnFamily(columnFamily)
 				.withTTL(3600)  // 1 hour
 				.build();
-```java
-@Entity
-@TTL(3600)  // 1 hour
-public class FooEntity {
-    // your class definition
-}
 ```
 
 * @TTL annotation at entity method level. this the dynamic and most flexible way of deriving TTL value. e.g. you may have entities that are time dependent (e.g. flight schedules, subscriptions to services, etc.) where the TTL basically has to be bigger than the "end date" of that particular entity (which will vary per row/entity).

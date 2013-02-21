@@ -47,8 +47,7 @@ public class FooEntity {
 				.build();
 ```
 
-* @TTL annotation at entity method level. this the dynamic and most flexible way of deriving TTL value. e.g. you may have entities that are time dependent (e.g. flight schedules, subscriptions to services, etc.) where the TTL basically has to be bigger than the "end date" of that particular entity (which will vary per row/entity).
-```java
+* @TTL annotation at entity method level. this the dynamic and most flexible way of deriving TTL value. ```java
 @Entity
 public class FooEntity {
     // it must be zero args and return Integer type
@@ -58,6 +57,7 @@ public class FooEntity {
     }
 }
 ```
+e.g. you may have entities that are time dependent (e.g. flight schedules, subscriptions to services, etc.). You can calculate the TTL value (in seconds) to basically expire it 1 week after the "end date" of that particular entity (which will vary per row/entity).
 
 # Nested entity
 

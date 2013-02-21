@@ -26,9 +26,43 @@ entityManager.delete(id);
 ```
 
 # TTL
-There are two ways to specify TTL (higher priority first)
-* DefaultEntityManager.Builder.withTTL(int seconds)
-* @TTL annotation at entity level
+Here are the ways to specify TTL (lower priority first)
+
+* @TTL annotation at entity class level
+```java
+@Entity
+@TTL(3600)  // 1 hour
+public class FooEntity {
+    // your class definition
+}
+```
+
+* DefaultEntityManager Builder
+		EntityManager<FooEntity, String> entityPersister = new DefaultEntityManager.Builder<FooEntity, String>()
+				.withEntityType(FooEntity.class)
+				.withKeyspace(keyspace)
+				.withColumnFamily(columnFamily)
+				.withTTL(3600)  // 1 hour
+				.build();
+```java
+@Entity
+@TTL(3600)  // 1 hour
+public class FooEntity {
+    // your class definition
+}
+```
+
+* @TTL annotation at entity method level. this the dynamic and most flexible way of deriving TTL value. e.g. you may have entities that are time dependent (e.g. flight schedules, subscriptions to services, etc.) where the TTL basically has to be bigger than the "end date" of that particular entity (which will vary per row/entity).
+```java
+@Entity
+public class FooEntity {
+    // it must be zero args and return Integer type
+    @TTL
+    public Integer getTTL() {
+        // your TTL calculation logic
+    }
+}
+```
 
 # Nested entity
 

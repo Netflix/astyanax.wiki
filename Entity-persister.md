@@ -48,7 +48,8 @@ new DefaultEntityManager.Builder<FooEntity, String>()
 	.build();
 ```
 
-* @TTL annotation at entity method level. this the dynamic and most flexible way of deriving TTL value. ```java
+* @TTL annotation at entity method level. this the most flexible and dynamic way of deriving TTL value
+```java
 @Entity
 public class FooEntity {
     // it must be zero args and return Integer type

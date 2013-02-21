@@ -39,12 +39,13 @@ public class FooEntity {
 
 * DefaultEntityManager Builder
 ```java
-		EntityManager<FooEntity, String> entityPersister = new DefaultEntityManager.Builder<FooEntity, String>()
-				.withEntityType(FooEntity.class)
-				.withKeyspace(keyspace)
-				.withColumnFamily(columnFamily)
-				.withTTL(3600)  // 1 hour
-				.build();
+EntityManager<FooEntity, String> entityPersister = 
+new DefaultEntityManager.Builder<FooEntity, String>()
+	.withEntityType(FooEntity.class)
+	.withKeyspace(keyspace)
+	.withColumnFamily(columnFamily)
+	.withTTL(3600)  // 1 hour
+	.build();
 ```
 
 * @TTL annotation at entity method level. this the dynamic and most flexible way of deriving TTL value. ```java

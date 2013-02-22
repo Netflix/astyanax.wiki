@@ -5,7 +5,7 @@ Astyanax provides entity persister APIs that is similar to Java Persistence API 
 * entity class must be annotated with @Entity
 * field with @Id annotation will be written as rowKey in cassandra data model. If the same field can also have @Column annotation, then it will also be written as a column redundantly.
 * column name cannot contain dot (.) char, which is reserved separator for nested structure
-* column name will be normalized to lower cases when writing to cassandra. In another word, column name is case insensitive.
+* duplication check for column name is done as case insensitive.
 
 # Basic put/get/delete operations
 Here is sample code snippet from [DefaultEntityManagerTest.java](https://github.com/Netflix/astyanax/blob/master/src/test/java/com/netflix/astyanax/entitystore/DefaultEntityManagerTest.java)

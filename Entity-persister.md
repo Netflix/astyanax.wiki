@@ -56,11 +56,14 @@ public class FooEntity {
     @TTL
     public Integer getTTL() {
         // your TTL calculation logic
+        // e.g. you may have entities that are time dependent 
+        // (e.g. flight schedules, subscriptions to services, etc.). 
+        // You can calculate the TTL value (in seconds) to basically 
+        // expire it 1 week after the "end date" of that particular entity 
+        // (which will vary per row/entity).
     }
 }
 ```
-
-e.g. you may have entities that are time dependent (e.g. flight schedules, subscriptions to services, etc.). You can calculate the TTL value (in seconds) to basically expire it 1 week after the "end date" of that particular entity (which will vary per row/entity).
 
 # Nested entity
 

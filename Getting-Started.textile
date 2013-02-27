@@ -27,7 +27,7 @@ If using Cassandra 1.2 and CQL then you will need to tell astyanax about it.  Fo
 AstyanaxContext<Keyspace> context = new AstyanaxContext.Builder()
     .withAstyanaxConfiguration(new AstyanaxConfigurationImpl()      
         .setCqlVersion("3.0.0")
-        setTargetCassandraVersion("1.2")
+        .setTargetCassandraVersion("1.2")
     )
     ...
 ```

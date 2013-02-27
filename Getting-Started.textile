@@ -30,9 +30,7 @@ AstyanaxContext<Keyspace> context = new AstyanaxContext.Builder()
         setTargetCassandraVersion("1.2")
     )
     ...
-```java
-
- 
+```
 
 h2. Define your column family structure
 

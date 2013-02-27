@@ -155,7 +155,9 @@ try {
 }
 ```
 
-h2.  Iterate through the entire keyspace
+h2.  Iterate through the entire keyspace (deprecated)
+
+"Use the AllRowsReader recipe instead":https://github.com/Netflix/astyanax/wiki/All-rows-query
 
 This is arguably a very bad use case of Cassandra but one that is very useful for column families that store a small number of rows.  Astyanax provides two methods for executing this type of query.  The first, wraps the iterator interface and transparently queries cassandra when .next() is called.  The second queries each token range from a separate thread and returns the rows via a callback interface.  
 

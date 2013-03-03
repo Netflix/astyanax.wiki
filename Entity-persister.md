@@ -8,7 +8,7 @@ Astyanax provides entity persister APIs that is similar to Java Persistence API 
 * duplication check for column name is done as case insensitive.
 
 # Basic put/get/delete operations
-Here is sample code snippet from [DefaultEntityManagerTest.java](https://github.com/Netflix/astyanax/blob/master/src/test/java/com/netflix/astyanax/entitystore/DefaultEntityManagerTest.java)
+Here is sample code snippet from [DefaultEntityManagerTest.java](https://github.com/Netflix/astyanax/blob/master/astyanax-entity-mapper/src/test/java/com/netflix/astyanax/entitystore/DefaultEntityManagerTest.java)
 
 ```java
 final String id = "foo";
@@ -71,7 +71,7 @@ public class FooEntity {
 * Nested type must also be annotated with @Entity just like the root type. But the difference is that nested type doesn't need @Id field/annotation. 
 * Nesting can be any arbitrary level deep.
 
-Here is the code snippet from [SampleEntity.java](https://github.com/Netflix/astyanax/blob/master/src/test/java/com/netflix/astyanax/entitystore/SampleEntity.java). When SampleEntity is written to cassandra. There will be two columns of "bar.i" and "bar.s".
+Here is the code snippet from [SampleEntity.java](https://github.com/Netflix/astyanax/blob/master/astyanax-entity-mapper/src/test/java/com/netflix/astyanax/entitystore/SampleEntity.java). When SampleEntity is written to cassandra. There will be two columns of "bar.i" and "bar.s".
 
 ```java
 @Entity
@@ -97,7 +97,7 @@ By default (without @Serializer annotation), astyanax will automatically infer t
 * basic java types (both primitive and wrapper): byte, short, int, long, boolean, float, double
 * String, byte[], Date, UUID
 
-If you have a field that requires custom Serializer, you can specify it with the @Serializer annotation. Here is the code snippet from [SampleEntity.java](https://github.com/Netflix/astyanax/blob/master/src/test/java/com/netflix/astyanax/entitystore/SampleEntity.java)
+If you have a field that requires custom Serializer, you can specify it with the @Serializer annotation. Here is the code snippet from [SampleEntity.java](https://github.com/Netflix/astyanax/blob/master/astyanax-entity-mapper/src/test/java/com/netflix/astyanax/entitystore/SampleEntity.java)
 
 ```java
 public class SampleEntity {

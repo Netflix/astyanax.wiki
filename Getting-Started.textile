@@ -2,16 +2,19 @@ h2. Maven artifacts
 
 As of astyanax 1.56.27 the project has been split into multiple sub project, each of which needs to be pulled in separately. 
 
-|*GroupID/Org*|com.netflix.astyanax|
-|*ArtifactID/Name*|astyanax-core|
-|*ArtifactID/Name*|astyanax-thrift|
-|*ArtifactID/Name*|astyanax-cassandra|
+Required artifacts
+
+|*GroupID/Org*|*ArtifactID/Name*|
+|com.netflix.astyanax|astyanax-core|
+|com.netflix.astyanax|astyanax-thrift|
+|com.netflix.astyanax|astyanax-cassandra|
 
 Optional artifacts
 
-|*ArtifactID/Name*|astyanax-queue|
-|*ArtifactID/Name*|astyanax-entity-mapper|
-|*ArtifactID/Name*|astyanax-recipes|
+|*GroupID/Org*|*ArtifactID/Name*|
+|com.netflix.astyanax|astyanax-queue|
+|com.netflix.astyanax|astyanax-entity-mapper|
+|com.netflix.astyanax|astyanax-recipes|
  
 h2. Initializing Astyanax
 

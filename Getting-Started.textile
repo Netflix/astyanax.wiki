@@ -8,6 +8,7 @@ As of astyanax 1.56.27 the project has been split into multiple sub project, eac
 |*ArtifactID/Name*|astyanax-cassandra|
 
 Optional artifacts
+
 |*ArtifactID/Name*|astyanax-queue|
 |*ArtifactID/Name*|astyanax-entity-mapper|
 |*ArtifactID/Name*|astyanax-recipes|

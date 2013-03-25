@@ -92,6 +92,15 @@ withAstyanaxConfiguration(
          .setCqlVersion("3.0.0")
     ...
 ```
+If using Cassandra 1.2+, you will need to set the following as well:
+
+```java
+withAstyanaxConfiguration(
+    new AstyanaxConfigurationImpl()
+    ...
+         .setTargetCassandraVersion("1.2")
+    ...
+```
 
 ### Create a column family
 

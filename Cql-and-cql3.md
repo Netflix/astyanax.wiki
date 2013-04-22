@@ -9,7 +9,7 @@ try {
 		= keyspace.prepareQuery(CF_STANDARD1)
 			.withCql("SELECT * FROM Standard1;")
 			.execute();
-	for (Row<String, String> row : result.getResult()) {
+	for (Row<String, String> row : result.getResult().getRows()) {
 	}
 } catch (ConnectionException e) {
 }

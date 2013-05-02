@@ -37,8 +37,8 @@ Counter column values are retrieved using the same call as regular column except
 
 ```java
 Column<String> result = keyspace.prepareQuery(CF_COUNTER1)
-    .getKey(rowKey),
-    .getColumn("Column1"),
+    .getKey(rowKey)
+    .getColumn("Column1")
     .execute().getResult();
 Long counterValue = result.getLongValue();
 ```

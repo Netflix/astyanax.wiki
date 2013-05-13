@@ -36,7 +36,7 @@ AstyanaxContext<Keyspace> context = new AstyanaxContext.Builder()
     .buildKeyspace(ThriftFamilyFactory.getInstance());
 
 context.start();
-Keyspace keyspace = context.getEntity();
+Keyspace keyspace = context.getClient();
 ```
 
 If using Cassandra 1.2 and CQL then you will need to tell Astyanax about it. For now, Astyanax has defaults for Cassandra 1.1

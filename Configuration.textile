@@ -52,9 +52,9 @@ ConnectionPoolConfigurationImpl poolConfig = new ConnectionPoolConfigurationImpl
         .setMaxConnsPerHost(1)
         .setSeeds("127.0.0.1:9160")
         .setLatencyAwareUpdateInterval(10000)  // Will resort hosts per token partition every 10 seconds
-        .setLatencyAwareResetInterval(10000) // Will clear the latency every 10 seconds
+        .setLatencyAwareResetInterval(10000) // Will clear the latency every 10 seconds. In practice I set this to 0 which is the default. It's better to be 0.
         .setLatencyAwareBadnessThreshold(2) // Will sort hosts if a host is more than 100% slower than the best and always assign connections to the fastest host, otherwise will use round robin
-        .setLatencyAwareWindowSize(100) // Uses last 100 latency samples
+        .setLatencyAwareWindowSize(100) // Uses last 100 latency samples. These samples are in a FIFO q and will just cycle themselves.
 ;
 poolConfig.setLatencyScoreStrategy(new SmaLatencyScoreStrategyImpl(poolConfig)); // Enabled SMA.  Omit this to use round robin with a token range
 

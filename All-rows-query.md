@@ -8,6 +8,7 @@ boolean result = new AllRowsReader.Builder<String, String>(keyspace, CF_STANDARD
             @Override
             public Boolean apply(@Nullable Row<String, String> row) {
                 // Process the row here ...
+                // This will be called from multiple threads so make sure your code is thread safe
                 return true;
             }
         })

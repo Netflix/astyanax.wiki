@@ -24,4 +24,4 @@
 * [[Utilities]]
 * [[Cassandra-Compatibility]]
 * [[FAQ]]
-* [[Additional Examples]]
+* [[End-to-End Examples]]

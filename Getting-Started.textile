@@ -15,6 +15,12 @@ Optional artifacts
 |com.netflix.astyanax|astyanax-queue|
 |com.netflix.astyanax|astyanax-entity-mapper|
 |com.netflix.astyanax|astyanax-recipes|
+
+h2. Building Astyanax from source
+
+git clone git@github.com:Netflix/astyanax.git
+cd astyanax
+./gradlew build
  
 h2. Initializing Astyanax
 

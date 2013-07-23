@@ -5,12 +5,7 @@ Writing compressed values
 MutationBatch m = keyspace.prepareMutationBatch();
 m.withRow(CF_STANDARD1, "RowKey")
     .putColumn("Column1", "Value to be compressed", SnappyStringSerializer.get(), null);
-
-try {
-    OperationResult<Void> result = m.execute();
-} catch (ConnectionException e) {
-    LOG.error(e);
-}
+OperationResult<Void> result = m.execute();
 ```
 
 Reading compressed values

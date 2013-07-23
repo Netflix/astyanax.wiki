@@ -15,6 +15,7 @@
 ** [[Writing-Data]]
 ** [[Reading-Data]]
 ** [[Working-with-counter-columns]]
+** [[Working-with-compressed-values]]
 ** [[Composite-Columns]]
 ** [[Entity-Mapping]] (Deprecated)
 ** [[Entity-persister]]

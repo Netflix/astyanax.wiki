@@ -12,7 +12,7 @@ Please see the [[FAQ]] page
 
 h2. Recipes
 
-Astyanax implements a set of common cassandra use casses as recipes. 
+Astyanax implements a set of common cassandra use cases as recipes. 
 
 |[[Distributed-Row-Lock]]| Lock semantics on a single row within a column family. |
 |[[Uniqueness-Constraint]]| Similar to [[Distributed-Row-Lock]] except for that the lock has no TTL and can be used to check whether a row already exists. |

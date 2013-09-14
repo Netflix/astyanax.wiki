@@ -10,6 +10,7 @@ CREATE COLUMN FAMILY storage WITH comparator = UTF8Type AND key_validation_class
 
 h3.  Creating a provider
 
+First of all, add dependency com.netflix.astyanax:astyanax-recipes.
 Before calling any of the read/write APIs you must first create a provider.  A basic cassandra chunked provider is provided with Astyanax.  You can write you own if you'd like to customize it further.
 ```java
 ChunkedStorageProvider provider 

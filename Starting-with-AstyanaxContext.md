@@ -3,7 +3,7 @@
 ```
 AstyanaxContext<Keyspace> ctx = 
            new AstyanaxContext.Builder()
-           .forKeyspace("keyspaceName")
+           .forKeyspace(YOUR KEYSPACE NAME)
            .withConnectionPoolConfiguration(
                new ConnectionPoolConfigurationImpl("myCPConfig")
                    .setSeeds(YOUR SEED HOST)

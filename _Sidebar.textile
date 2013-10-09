@@ -11,6 +11,7 @@
 ** [[All-Rows-Query]]
 ** [[Message-Queue]]
 * Examples
+** [[Starting with AstyanaxContext]]
 ** [[Create-keyspace-or-column-family]]
 ** [[Writing-Data]]
 ** [[Reading-Data]]

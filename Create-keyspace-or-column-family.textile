@@ -12,7 +12,7 @@ AstyanaxContext<Keyspace> ctx = new AstyanaxContext.Builder()
     ... // Additional configuration parameters
     .buildKeyspace(ThriftFamilyFactory.getInstance());
 ctx.start();
-Keyspace keyspace = ctx.getClient();
+Keyspace keyspace = ctx.getEntity();
 ```
 
 Create the keyspace "MyKeyspace"

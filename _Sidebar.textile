@@ -15,6 +15,7 @@
 ** [[Create-keyspace-or-column-family]]
 ** [[Writing-Data]]
 ** [[Reading-Data]]
+** [[Deleting-many-rows-from-Cassandra]]
 ** [[Working-with-counter-columns]]
 ** [[Working-with-compressed-values]]
 ** [[Composite-Columns]]

@@ -8,7 +8,7 @@
 ** [[Multi-Row-Uniqueness-Constraint]]
 ** [[Chunked-Object-Store]]
 ** [[Reverse-Index-Search]]
-** [[All-Rows-Query]]
+** [[AllRowsReader All-rows-query]]
 ** [[Message-Queue]]
 * Examples
 ** [[Starting with AstyanaxContext]]

@@ -28,4 +28,3 @@
 * [[Cassandra-Compatibility]]
 * [[FAQ]]
 * [[End-to-End Examples]]
-* [[Test Page]]

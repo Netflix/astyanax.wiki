@@ -27,8 +27,8 @@ try {
 	RowQuery<String, String> query = keyspace
 		.prepareQuery(CF_STANDARD1)
 		.getKey("A")
-		.setIsPaginating()
-		.withColumnRange(new RangeBuilder().setMaxSize(pageize).build());
+		.autoPaginate(true)
+		.withColumnRange(new RangeBuilder().setLimit(pageize).build());
 
 	while (!(columns = query.execute().getResult()).isEmpty()) {
 		for (Column<String> c : columns) {

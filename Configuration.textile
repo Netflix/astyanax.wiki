@@ -104,6 +104,8 @@ AstyanaxContext<Keyspace> ctx = new AstyanaxContext.Builder()
 					.setConnectionPoolType(ConnectionPoolType.ROUND_ROBIN))
 			.withConnectionPoolConfiguration(new ConnectionPoolConfigurationImpl("MY CONN POOL")
 					.setPort(7102)
+                                        .setConnectTimeout(2000)
+                                        .setSocketTimeout(10000)
 					.setMaxConnsPerHost(8))
 			.buildKeyspace(ThriftFamilyFactory.getInstance());
 			

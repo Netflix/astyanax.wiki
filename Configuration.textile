@@ -72,3 +72,40 @@ AstyanaxContext<Keyspace> context = new AstyanaxContext.Builder()
 context.start();
 Keyspace keyspace = context.getEntity();
 ```
+
+h3.  Critical configuration to consider
+
+h5. MaxConnsPerHost
+
+Here host refers to each cassandra node. Hence if you have a 6 node cluster and if you set MaxConnsPerHost=5, then from a single Astyanax client instance you will have a total of 30 (6x5) conns to the entire cluster. 
+Typical configurations set this value to 3. You should consider your total throughput and latency when setting this value.
+
+e.g
+Say if you need a total of 6K rps as throughput from a 6 node cluster from a single client instance. Assume that this translates to 1K rps per node (assuming random distribution of requests). If each read takes 10ms, then you can do a total of 100 rps to a single node from your client, and hence you will need 10 conns per host.
+
+h5. ConnectTimeout
+
+Default is 2s. This is how long your app will wait for a connection to a node after selecting the node either using ROUND_ROBIN or TOKEN_AWARE strategy. 
+
+h5. SocketTimeout
+
+Default is 10 seconds. This is the regular SO_TIMOUT for the socket. 
+
+h5. Sample Code to configure all this 
+
+```
+AstyanaxContext<Keyspace> ctx = new AstyanaxContext.Builder()
+			.withHostSupplier(hostSupplier)
+			.forKeyspace("MY KEYSPACE")
+			.withAstyanaxConfiguration(new AstyanaxConfigurationImpl()
+ 					.setDiscoveryType(NodeDiscoveryType.DISCOVERY_SERVICE)
+					.setDefaultReadConsistencyLevel(ConsistencyLevel.CL_ONE)
+					.setDefaultWriteConsistencyLevel(ConsistencyLevel.CL_ONE)
+					.setConnectionPoolType(ConnectionPoolType.ROUND_ROBIN))
+			.withConnectionPoolConfiguration(new ConnectionPoolConfigurationImpl("MY CONN POOL")
+					.setPort(7102)
+					.setMaxConnsPerHost(8))
+			.buildKeyspace(ThriftFamilyFactory.getInstance());
+			
+Keyspace keyspace = ctx.getClient();
+```

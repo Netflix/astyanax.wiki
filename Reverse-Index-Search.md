@@ -15,7 +15,7 @@ Example:
   }
 CF_INDEX
   RowKey:  AGE_[0..10]  (11 shards here)
-  CompartorType:  CompositeType(LongType, UTF8Type)
+  ComparatorType:  CompositeType(LongType, UTF8Type)
  
 Example:
    "AGE_0" : {

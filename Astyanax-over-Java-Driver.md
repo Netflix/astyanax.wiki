@@ -71,7 +71,20 @@ Note the critical config that was used in the example above. Ensure that at a ba
 
 See [[Java-Driver-Configuration]] for more examples on all Java Driver configuration details.
 
-## Cache the column family definition with your ColumnFamily object
+## ColumnFamily object needs ColumnFamilyDefinition 
+Astyanax queries are translated to CQL3 queries and submitted to the Java Driver for execution. 
+In order to accurately generate the CQL3 query, Astyanax needs to know the table schema i.e ColumnFamilyDefinition. You can easily do this using the example below. 
+
+```java
+	Keyspace keyspace = context.getClient();
+		
+	ColumnFamily<String, Long> CF = 
+	new ColumnFamily<String, Long>("myCF", StringSerializer.get(), LongSerializer.get(), StringSerializer.get());
+
+	CF.describe(keyspace);
+```
+
+> **Important Note** - the CF definition is needed for running every query and is cached with the CF object. Hence re-use the CF object for all your queries and hence you won't need to read the CF definition on subsequent queries.
 
 ## Reads / Queries - how to use PreparedStatements for better performance
 

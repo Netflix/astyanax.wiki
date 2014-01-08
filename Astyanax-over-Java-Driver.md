@@ -120,6 +120,57 @@ Default is DefaultRetryPolicy (base delay - 1 sec, max delay - 10 mins).
 				.build())
 ```
 Default is 9042
+
+#### Configuring connections
+```java 
+.withConnectionPoolConfiguration(
+			new JavaDriverConfigBuilder()
+				.withCoreConnsPerHost(HostDistance.LOCAL, 3)
+				.withMaxConnsPerHost(HostDistance.LOCAL, 8)
+				.withMinRequestsPerConnection(HostDistance.LOCAL, 128)
+				.withMaxRequestsPerConnection(HostDistance.LOCAL, 200)
+				.build())
+```
+Default settings
+*   min requests per conn = 25, max requests per conn = 100
+*   Local -  core pool size = 2, max pool size = 8
+*   Remote - core pool size = 1, max pool size = 2
+
+#### Configuring timeout settings
+```java
+.withConnectionPoolConfiguration(
+			new JavaDriverConfigBuilder()
+				.withConnectTimeout(2, TimeUnit.SECONDS)
+				.withReadTimeout(10, TimeUnit.SECONDS)
+				.build())
+```
+Default settings
+* Connect timeout - 5 seconds
+* Read timeout - 12 seconds
+
+### Configuring jmx metrics
+```java
+.withConnectionPoolConfiguration(
+				new JavaDriverConfigBuilder()
+				.withJmxReportingEnabled(true)
+				.build())
+```
+Enabled by default
+
+### Configuring Query options
+```java
+	.withConnectionPoolConfiguration(
+				new JavaDriverConfigBuilder()
+				.withConsistencyLevel(ConsistencyLevel.LOCAL_QUORUM)
+				.withFetchSize(100)
+				.build())
+```
+Default settings
+*  ConsistencyLevel.ONE
+*  Fetch size = 5000
+
+> Note that fetch size is the no of rows to fetch when paginating over large result sets
+
 ## Cache the column family definition with your ColumnFamily object
 
 ## Reads / Queries - how to use PreparedStatements for better performance

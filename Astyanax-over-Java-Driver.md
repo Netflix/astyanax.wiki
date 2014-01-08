@@ -14,10 +14,57 @@ _Building and supporting a unified API that straddles both drivers (thrift and J
 
 _We have listed the caveats below along with several examples with the different types of schemas that are supported by the implementation._
 
-## How to select the right lib release version. 
-There are 2 main code branches and release versions for Astyanax. 
+## How to select the right release / code branch
+There are 2 main code branches and release versions for Astyanax - **master** and **beta-java-driver**
+* **master** is the current main development branch and only supports the thrift based driver
+* **beta-java-driver** is the branch which uses Java Driver. It also has all the code for the thrift based driver and hence is a superset of the master branch. 
+
+Any updates to the master branch (thrift based changes) will be ported forward to the beta-java-driver branch. 
+The short term goal is to make it explicitly clear to consumers what code they are using and the longer term goal is to have just one master branch (if possible) that has both drivers supported. 
+
+Astyanax also has 2 library versions that correspond to the 2 branches
+* astyanax-1.x.x which comes from master
+* astyanax-2.0.x-beta which comes from beta-java-driver
 
 ## Start with setting up your keyspace context
+
+### Example
+
+`
+
+		final String clusterName = "myCluster";
+		final String keyspaceName = "myKeyspace";
+		
+		final String SEEDS = "localhost";
+		final Supplier<List<Host>> HostSupplier = new Supplier<List<Host>>() {
+
+			@Override
+			public List<Host> get() {
+				Host host = new Host(SEEDS, 9160);
+				return Collections.singletonList(host);
+			}
+		};
+
+		AstyanaxContext<Keyspace> context = new AstyanaxContext.Builder()
+		.forCluster(clusterName)
+		.forKeyspace(keyspaceName)
+		.withHostSupplier(HostSupplier)
+		.withAstyanaxConfiguration(
+				new AstyanaxConfigurationImpl()
+				.setDiscoveryType(NodeDiscoveryType.DISCOVERY_SERVICE)
+				.setDiscoveryDelayInSeconds(60000)
+		)
+		.withConnectionPoolConfiguration(
+				new JavaDriverConfigBuilder()
+				.build())
+		.buildKeyspace(CqlFamilyFactory.getInstance());
+		
+		Keyspace keyspace = context.getClient();
+	
+`
+
+### Critical Config 
+
 
 ## Cache the column family definition with your ColumnFamily object
 

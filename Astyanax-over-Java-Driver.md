@@ -30,7 +30,7 @@ Astyanax also has 2 library versions that correspond to the 2 branches
 
 ### Example
 
-`
+```java
 
 		final String clusterName = "myCluster";
 		final String keyspaceName = "myKeyspace";
@@ -61,9 +61,32 @@ Astyanax also has 2 library versions that correspond to the 2 branches
 		
 		Keyspace keyspace = context.getClient();
 	
-`
+```
 
 ### Critical Config 
+Note the critical config that was used in the example above. Ensure that at a bare minimum, you have the following specified
+* **Cluster** and **Keyspace** name
+* **HostSupplier** object along with **NodeDiscoveryType** telling Astyanax to use the HostSupplier
+* **JavaDriverConfigBuilder** for the basic default config for Java Driver (Note that Astyanax does not use any of it's own defaults. It will use the Java Driver defaults directly)
+* Lastly **CqlFamilyFactory** telling Astyanax to switch to the astyanax-cql impl for the driver underneath
+
+### How to configure Java Driver
+Below are some examples for configuring specific components of Java Driver. Note that these knobs are different from the knobs that Astyanax provides in general, but this is everything that is currently available with Java Driver. The **JavaDriverConfigBuilder** is your friend when you want to explicitly configure something with the Java Driver. It exposes all the config that is available with Java Driver and provides a helpful builder style fluent interface that is consistent with the rest of the Astyanax API.
+
+#### Choose your Load Balancing Policy
+
+```java 
+.withConnectionPoolConfiguration(
+				new JavaDriverConfigBuilder()
+				.withLoadBalancingPolicy(new TokenAwarePolicy(new RoundRobinPolicy()))
+				.build())
+```
+
+Note that the default is Round Robin. Other policies available are 
+* DCAwareRoundRobinPolicy
+* LatencyAwarePolicy
+* TokenAwarePolicy
+
 
 
 ## Cache the column family definition with your ColumnFamily object

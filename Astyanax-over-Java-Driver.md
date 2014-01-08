@@ -6,9 +6,16 @@ Highly recommended readings
 * [CQL3 for cassandra experts](http://www.datastax.com/dev/blog/cql3-for-cassandra-experts) - info on how rows are structured at the storage level and how rows and columns are transposed to CQL3 rows. 
 * [Thrift to CQL3](http://www.datastax.com/dev/blog/thrift-to-cql3) - another guide on how to use dynamic columns
 
-> **Overall, to summarize the Astyanax post - Java-Driver does some of the heavy lifting like load balancing and connection pooling and also provides some neat features such as cursor support and async requests. The astyanax-cql module leverages Java Driver underneath to implement the Astyanax interface and hence can still support your querying needs, but there are some important caveats/changes to consider before using the Astyanax over Java Driver.**
+
+## Note - this is a BETA release only
+_Java-Driver does some of the heavy lifting like load balancing and connection pooling and also provides some neat features such as cursor support and async requests. But note that thrift and CQL3 have several differences._
+ 
+_Building and supporting a unified API that straddles both drivers (thrift and Java Driver) is challenging and sometimes not feasible. Hence please review your use case to see if it is supported by this driver._ 
+
+_We have listed the caveats below along with several examples with the different types of schemas that are supported by the implementation._
 
 ## How to select the right lib release version. 
+There are 2 main code branches and release versions for Astyanax. 
 
 ## Start with setting up your keyspace context
 

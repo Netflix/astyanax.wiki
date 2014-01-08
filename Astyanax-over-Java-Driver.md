@@ -1,1 +1,1 @@
-Astyanax over Java Driver
+Make sure you read [blog post](http://techblog.netflix.com/2013/12/astyanax-update.html) for info on what the integration between Astyanax and Java-Driver is all about.

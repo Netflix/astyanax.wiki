@@ -19,12 +19,13 @@ There are 2 main code branches and release versions for Astyanax - **master** an
 * **master** is the current main development branch and only supports the thrift based driver
 * **beta-java-driver** is the branch which uses Java Driver. It also has all the code for the thrift based driver and hence is a superset of the master branch. 
 
-Any updates to the master branch (thrift based changes) will be ported forward to the beta-java-driver branch. 
-The short term goal is to make it explicitly clear to consumers what code they are using and the longer term goal is to have just one master branch (if possible) that has both drivers supported. 
-
 Astyanax also has 2 library versions that correspond to the 2 branches
 * astyanax-1.x.x which comes from master
 * astyanax-2.0.x-beta which comes from beta-java-driver
+
+> Any updates to the master branch (thrift based changes) will be ported forward to the beta-java-driver branch. 
+The short term goal is to make it explicitly clear to consumers what code they are using and the longer term goal is to have just one master branch (if possible) that has both drivers supported. 
+
 
 ## Start with setting up your keyspace context
 

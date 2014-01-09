@@ -75,3 +75,16 @@ for (Row<Integer, String> row : rows) {
 	System.out.println("Salary:    " + columns.getColumnByName("salary").getLongValue());
 }
 ```
+
+##### Using prepared statements for the above read query
+```java
+pStatement = 
+	keyspace.prepareQuery(CF_EMPLOYEES)
+	.withCql("SELECT * from astyanaxunittests.EmployeeInfo where id = ?")
+	.asPreparedStatement();
+		
+rows = pStatement.withIntegerValue(1)
+		.execute()
+		.getResult()
+		.getRows();
+```

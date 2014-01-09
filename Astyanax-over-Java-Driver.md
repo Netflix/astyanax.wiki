@@ -53,7 +53,7 @@ In order to accurately generate the CQL3 query, Astyanax needs to know the table
 > **Important Note** - the CF definition is needed for running every query and is cached with the CF object. Hence re-use the CF object for all your queries and hence you won't need to read the CF definition on subsequent queries.
 
 ### Can I just use CQL3 directly?
-Yes you can. Astyanax has it's own structured API, but will also let the user specify CQL3 directly. See [[[Java-Driver-direct-CQL3]] for detailed examples on how to do this. 
+Yes you can. Astyanax has it's own structured API, but will also let the user specify CQL3 directly. See [[Java-Driver-direct-CQL3]] for detailed examples on how to do this. 
 
 ### How to use PreparedStatements for better performance
 Java-Driver has better performance with the use of PreparedStatements. This necessitates statement/query management from the client. Astyanax can help here. See [[Java-Driver-Prepared-Statements]] for details on how to enable automatic generation and caching of PreparedStatements and also the caveats with this feature. 

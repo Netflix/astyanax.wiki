@@ -67,5 +67,10 @@ Unfortunately, the API implementation does not yet support indexing. We plan on 
 
 ### Supported Use Cases and Examples
 #### Simple ColumnFamily with named columns 
+See [[Java-Driver-simple-named-columns]]
+
 #### ColumnFamily with single clustering key  e.g Time Series
+See [[Java-driver-clustering-key]]
+
 #### ColumnFamily with composite columns 
+See [[Java-driver-composite-columns]]

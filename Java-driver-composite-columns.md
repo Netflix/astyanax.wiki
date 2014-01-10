@@ -1,4 +1,5 @@
-Consider the following java pojo as a representation of a composite column. 
+Consider the following hypothetical example. 
+Here is a java pojo as a representation of a composite column. 
 
 ```java
 public static class Population {
@@ -54,6 +55,121 @@ Say that we want to tabulate the population for various cities for various years
 Consider this schema
 [[/images/population_schema.png|align=center]]
 
+Note here that key is the row key.
+Column1, Column2 and Column3 are the key components of the composite column that map directly to the components of the java bean with the same order. 
+Value is the population for that year and that city. 
+
 Consider these rows for the years 2011 - 2014
 [[/images/population_rows.png|align=center]]
+
+Here are the example queries to create this table, insert this data and then query this data 
+
+
+#### Some basic setup
+```java
+private AnnotatedCompositeSerializer<Population> compSerializer = 
+    new AnnotatedCompositeSerializer<Population>(Population.class);
+
+private ColumnFamily<Integer, Population> CF_POPULATION = 
+    new ColumnFamily<Integer, Population>("population", 
+                                           IntegerSerializer.get(), 
+                                           compSerializer, 
+                                           IntegerSerializer.get());
+
+private Population NewYork = new Population("NY", "New York", 10000);
+private Population SanDiego = new Population("CA", "San Diego", 20000);
+private Population SanFrancisco = new Population("CA", "San Francisco", 30000);
+private Population Seattle = new Population("WA", "Seattle", 40000);
+```
+
+#### Create table 
+```java
+keyspace.createColumnFamily(CF_POPULATION,     null);
+```
+
+#### Insert Rows
+```java
+MutationBatch m = keyspace.prepareMutationBatch(); 
+		
+Random random = new Random();
+		
+for (int year = 2011; year <= 2014; year++) {
+			
+	m.withRow(CF_POPULATION, year)
+		.putColumn(NewYork.clone(), random.nextInt(25000))
+		.putColumn(SanDiego.clone(), random.nextInt(25000))
+		.putColumn(SanFrancisco.clone(), random.nextInt(25000))
+		.putColumn(Seattle.clone(), random.nextInt(25000));
+}
+		
+m.execute();
+```
+
+#### Delete rows
+```java
+MutationBatch m = keyspace.prepareMutationBatch(); 
+		
+for (int year = 2001; year <= 2014; year ++) {
+	m.withRow(CF_POPULATION, year).delete();
+}
+		
+m.execute();
+```
+
+#### Query Rows - single row reads
+```java
+for (int year = 2001; year <= 2014; year++) {
+    ColumnList<Population> result = keyspace.prepareQuery(CF_POPULATION)
+                                    .getRow(year)
+				    .execute().getResult();
+			
+for (Column<Population> p : result) {
+	System.out.println(p.getName().toString() + " = " + p.getIntegerValue());
+}
+```
+
+#### Query Single Row and Single Column
+```java
+for (int year = 2001; year <= 2014; year++) {
+
+    Column<Population> result = keyspace.prepareQuery(CF_POPULATION)
+		.getRow(year)
+		.getColumn(SanFrancisco.clone())
+		.execute().getResult();
+```
+
+#### Query Single Row with Column Range
+```java
+int year = 2011;
+
+// ALL Cities in CA
+ColumnList<Population> result = 
+keyspace.prepareQuery(CF_POPULATION)
+			.getRow(year)
+			.withColumnRange(compSerializer.buildRange()
+				         .withPrefix("CA")
+				         .build())
+			.execute().getResult();
+		
+// ALL Cities in CA starting from San Diego
+result = keyspace.prepareQuery(CF_POPULATION)
+			.getRow(year)
+			.withColumnRange(compSerializer.buildRange()
+				         .withPrefix("CA")
+					 .greaterThan("San Diego")
+					 .build())
+			.execute().getResult();
+		
+// WA, Seattle with zip starting from 40000
+result = keyspace.prepareQuery(CF_POPULATION)
+			.getRow(year)
+			.withColumnRange(compSerializer.buildRange()
+					.withPrefix("WA")
+					.withPrefix("Seattle")
+					.withPrefix(40000)
+					.build())
+			.execute().getResult();
+```
+
+
 

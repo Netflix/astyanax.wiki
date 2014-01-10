@@ -1,1 +1,0 @@
-Columnfamily clustering column

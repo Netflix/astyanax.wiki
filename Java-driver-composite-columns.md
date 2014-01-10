@@ -172,4 +172,38 @@ result = keyspace.prepareQuery(CF_POPULATION)
 ```
 
 
+#### Row Slice query for all columns in each row
+```java
+Rows<Integer, Population> result = keyspace.prepareQuery(CF_POPULATION)
+				.getKeySlice(2011, 2012, 2013, 2014)
+				.execute().getResult();
+```
 
+#### Row Slice query with Column Range specification
+```java
+Rows<Integer, Population> 
+result = keyspace.prepareQuery(CF_POPULATION)
+				.getKeySlice(2011, 2012, 2013, 2014)
+				.withColumnRange(compSerializer.buildRange()
+						.withPrefix("CA")
+                                                .build())
+				.execute().getResult();
+							
+result = keyspace.prepareQuery(CF_POPULATION)
+				 .getKeySlice(2011, 2012, 2013, 2014)
+				 .withColumnRange(compSerializer.buildRange()
+				 		  .withPrefix("CA")
+				 		  .greaterThan("San Diego")
+				 		  .build())
+		 		  .execute().getResult();
+									
+result = keyspace.prepareQuery(CF_POPULATION)
+				 .getKeySlice(2011, 2012, 2013, 2014)
+				 .withColumnRange(compSerializer.buildRange()
+				 		  .withPrefix("WA")
+				 		  .withPrefix("Seattle")
+				 		  .withPrefix(40000)
+				 		  .build())
+		 		  .execute().getResult();
+```
+								

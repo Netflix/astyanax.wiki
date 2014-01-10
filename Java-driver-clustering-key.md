@@ -16,7 +16,8 @@ ColumnFamily<Integer, Integer> CF_CLUSTERING_KEY =
 					StringSerializer.get());
 	
 keyspace.createColumnFamily(CF_CLUSTERING_KEY, null);
-```		
+```
+		
 ##### Insert Rows
 ```java
 

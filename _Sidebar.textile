@@ -30,7 +30,7 @@
 * [[End-to-End Examples]]
 * Astyanax Integration with Java Driver
 ** "Getting Started":https://github.com/Netflix/astyanax/wiki/Astyanax-over-Java-Driver
-***[[Java-Driver-Configuration]]
+**[[Java-Driver-Configuration]]
 ** Caveats/Considerations
 ***[[Java-driver-prepared-statements]]
 ***[[Java-driver-rows-vs-columns]]

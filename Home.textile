@@ -2,6 +2,9 @@ Astyanax is a Java Cassandra client library.  Astyanax was the son of Hector in 
 
 Please subscribe to this mailing list for any Astyanax related discussions, "Mailing List":https://groups.google.com/group/astyanax-cassandra-client
 
+h2. Astyanax integration with Java Driver
+See our recent **beta** release of an Astyanax API implementation that uses the DataStax Java Driver underneath - [[Astyanax-over-Java-Driver]]
+
 h2. Getting Started
 
 See the page for quick start [[Getting-Started]]

@@ -28,3 +28,5 @@
 * [[Cassandra-Compatibility]]
 * [[FAQ]]
 * [[End-to-End Examples]]
+Astyanax Integration with Java Driver
+* [[Astyanax-over-Java-Driver]]

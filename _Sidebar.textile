@@ -29,4 +29,13 @@
 * [[FAQ]]
 * [[End-to-End Examples]]
 Astyanax Integration with Java Driver
-* [[Astyanax-over-Java-Driver]]
+* [Getting Started](https://github.com/Netflix/astyanax/wiki/Astyanax-over-Java-Driver)
+* Caveats/Considerations
+**[[Java-driver-prepared-statements]]
+**[[Java-driver-rows-vs-columns]]
+** [[Java-Driver-Configuration]]
+* Examples
+** [[Java-driver-direct-cql3]]
+** [[Java-driver-simple-named-columns]]
+** [[Java-driver-clustering-key]]
+** [[Java-driver-composite-columns]]

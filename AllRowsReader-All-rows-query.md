@@ -4,6 +4,7 @@ A common (and arguably bad) use case for cassandra clients is to read all the da
 boolean result = new AllRowsReader.Builder<String, String>(keyspace, CF_STANDARD1)
         .withPageSize(100) // Read 100 rows at a time
         .withConcurrencyLevel(10) // Split entire token range into 10.  Default is by number of nodes.
+        .withPartitioner(null) // this will use keyspace's partitioner
         .forEachRow(new Function<Row<String, String>, Boolean>() {
             @Override
             public Boolean apply(@Nullable Row<String, String> row) {
@@ -21,6 +22,7 @@ boolean result = new AllRowsReader.Builder<String, String>(keyspace, CF_STANDARD
 ```java
 boolean result = new AllRowsReader.Builder<String, String>(keyspace, CF_STANDARD1)
         .withColumnRange(null, null, false, 0)
+        .withPartitioner(null) // this will use keyspace's partitioner
         .forEachRow(new Function<Row<String, String>, Boolean>() {
             @Override
             public Boolean apply(@Nullable Row<String, String> row) {

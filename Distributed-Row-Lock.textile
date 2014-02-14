@@ -1,6 +1,6 @@
 The distributed row lock performs a sequence of Write-Read-Write operations to effectively lock a row.  The recipe also allows for reading the entire row (the read) and committing it back as part of the release mutation (the last write).
 
-Currently Distributed Row Lock recipe works if the table is created with "WITH COMPACT STORAGE" (Storage pre 1.2 format).
+Currently Distributed Row Lock recipe works if the CF is created with "WITH COMPACT STORAGE" (Storage pre 1.2 format).
 
 <pre><code>
 ColumnPrefixDistributedRowLock<String> lock = 

@@ -244,7 +244,8 @@ h2. Range Builder
 
 The range builder simplifies specifying the start and end columns for a column range query.
 
-h2. See note on "thread safety":https://github.com/Netflix/astyanax/wiki/Thread Safety. 
+h2. See note on [[thread-safety]]
+
 h2. Astyanax application code examples
 
 Compilable code examples can be found in the project repository "astyanax-examples":https://github.com/Netflix/astyanax/tree/master/astyanax-examples.

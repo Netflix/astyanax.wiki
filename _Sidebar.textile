@@ -2,6 +2,7 @@
 * [[Configuration]]
 * [[Features]]
 * [[Monitoring]]
+* [[Thread Safety]]
 * Recipes
 ** [[Distributed-Row-Lock]]
 ** [[Uniqueness-Constraint]]

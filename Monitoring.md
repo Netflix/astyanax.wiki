@@ -15,11 +15,8 @@ These include some basic counters like
 etc 
 
 These 2 sets of monitoring metrics are encapsulated in interfaces 
-[ConnectionPoolMonitor](https://github.com/Netflix/astyanax/blob/master/astyanax-core/src/main/java/com/netflix/astyanax/connectionpool/ConnectionPoolMonitor.java)
-
-and 
-
-[KeyspaceTracerFactory](https://github.com/Netflix/astyanax/blob/master/astyanax-cassandra/src/main/java/com/netflix/astyanax/KeyspaceTracerFactory.java)
+1. [ConnectionPoolMonitor](https://github.com/Netflix/astyanax/blob/master/astyanax-core/src/main/java/com/netflix/astyanax/connectionpool/ConnectionPoolMonitor.java)
+2. [KeyspaceTracerFactory](https://github.com/Netflix/astyanax/blob/master/astyanax-cassandra/src/main/java/com/netflix/astyanax/KeyspaceTracerFactory.java)
 
 h3. How to use
 Astyanax requires users to plug in their own implementations for these 2 interfaces and plug them in during the init phase with AstyanaxContext. 

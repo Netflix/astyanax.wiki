@@ -17,6 +17,8 @@ boolean result = new AllRowsReader.Builder<String, String>(keyspace, CF_STANDARD
         .call();
 ```
 
+Note: Astyanax uses the "Function" class from com.google.common.base. "@Nullable" comes from javax.annotations located in the com.google.code.findbugs:jsr305 artifact. The jsr305 is not included automatically by Maven because Google defines its scope as "provided". So if you get any errors in your IDE, make sure to include it.
+
 ## Reading only the row keys
 
 ```java

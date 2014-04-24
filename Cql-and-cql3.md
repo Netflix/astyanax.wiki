@@ -1,3 +1,6 @@
+## Important Note - default consistency level for CQL3 queries
+Note that the default consistency level for CQL3 is CL_ONE. You can configure the consistency level using the API provided to override this behavior. 
+
 ## Basic CQL
 CQL is the Cassandra equivalent to SQL but only supports a small subset of the SQL syntax.
 

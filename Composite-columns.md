@@ -26,6 +26,17 @@ OperationResult<ColumnList<SessionEvent>> result = keyspace.prepareQuery(CF_SESS
 ).execute();
 ```
 
+**Note that the last predicate in the composite column search must be a range search. Hence even if you want to just search for everything with 'SessionId1' your query will need to be as follows**
+
+```java
+OperationResult<ColumnList<SessionEvent>> result = keyspace.prepareQuery(CF_SESSION_EVENTS)
+    .getKey("UserId1")
+    .withColumnRange(eventSerializer.buildRange()
+	.greaterThanEquals("SessionId1")
+	.lessThanEquals("SessionId1"))
+).execute();
+```
+
 
 ## How to use the PrefixedSerializer (but you really should use Composite columns)
 
@@ -47,5 +58,4 @@ MutationBatch m = keyspace.prepareMutationBatch();
   m.withRow(cfPrefix2, "A")	// This key is actually "Prefix2_A"
     .putColumn("Column1", "Value2", null);
 ```
-
 

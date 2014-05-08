@@ -1,6 +1,15 @@
 Assume that this is your column family definition where you have a **Map<String, String>**
 
-[[/images/collections_example_map.png]] 
+
+```
+cqlsh:aj_build> select * from execs; 
+
+ exec_id | stages | buildgraph | details                                                                             | finishtime               | stage | starttime                | status
+---------+--------+------------+-------------------------------------------------------------------------------------+--------------------------+-------+--------------------------+-----------
+       1 |   stg1 |       null |                                                                   {'build': '4819'} | 2014-05-06 00:00:00+0000 | Build | 2014-05-01 00:00:00+0000 | Completed
+       1 |   stg2 |       null |                                       {'build': 'WE-CLOUD-MERCH-frontend-dev-FMLY'} | 2014-05-06 00:00:00+0000 | Build | 2014-05-01 00:00:00+0000 | Completed
+       1 |   stg3 |       null | {'buildUrl': 'http://builds.netflix.com/job/WE-CLOUD-MERCH-frontend-dev-FMLY/4819'} | 2014-05-06 00:00:00+0000 | Build | 2014-05-01 00:00:00+0000 | Completed
+```
 
 Here is some code on how to access the row with the column that has the map. 
 

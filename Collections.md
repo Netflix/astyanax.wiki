@@ -1,6 +1,8 @@
 Assume that this is your column family definition where you have a **Map<String, String>**
 
-Here is how you can access this map. 
+[[/images/collections_example_map.png]] 
+
+Here is some code on how to access the row with the column that has the map. 
 
 ```java
 public Keyspace setupKeyspace() throws Exception {

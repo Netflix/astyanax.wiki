@@ -8,7 +8,7 @@ Query for row data from cassandra.  Notice that this query always returns a list
 
 ```java
 ColumnFamily<String, String> CF_STANDARD1 = 
-new ColumnFamily<"cfstandard1", 
+new ColumnFamily<String, String>("cfstandard1", 
 StringSerializer.get(), StringSerializer.get(), StringSerializer.get());
 try {
 	OperationResult<CqlResult<String, String>> result

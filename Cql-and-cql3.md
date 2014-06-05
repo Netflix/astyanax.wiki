@@ -7,8 +7,9 @@ CQL is the Cassandra equivalent to SQL but only supports a small subset of the S
 Query for row data from cassandra.  Notice that this query always returns a list of Rows even if the query is for a specific column.
 
 ```java
-ColumnFamily<String, String> CF_STANDARD1 = new ColumnFamily<"cfstandard1", StringSerializer.get(), 
-StringSerializer.get(), StringSerializer.get());
+ColumnFamily<String, String> CF_STANDARD1 = 
+new ColumnFamily<"cfstandard1", 
+StringSerializer.get(), StringSerializer.get(), StringSerializer.get());
 try {
 	OperationResult<CqlResult<String, String>> result
 		= keyspace.prepareQuery(CF_STANDARD1)

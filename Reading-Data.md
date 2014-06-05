@@ -1,6 +1,7 @@
 ## Query a single column
 
 ```java
+ColumnFamily<String, String> CF_STANDARD1 = new ColumnFamily<String, String>("cdstandard1", StringSerializer.get(), StringSerializer.get(). StringSerializer.get());
 Column<String> result = keyspace.prepareQuery(CF_STANDARD1)
     .getKey(rowKey)
     .getColumn("Column1")

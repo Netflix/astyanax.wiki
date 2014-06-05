@@ -16,6 +16,7 @@ try {
 			.withCql("SELECT * FROM Standard1;")
 			.execute();
 	for (Row<String, String> row : result.getResult().getRows()) {
+             System.out.println(row.getColumns().getColumnByName("myCol"));
 	}
 } catch (ConnectionException e) {
 }

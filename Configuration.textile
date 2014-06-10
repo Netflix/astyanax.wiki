@@ -40,7 +40,7 @@ AstyanaxContext<Keyspace> context = new AstyanaxContext.Builder()
     .buildKeyspace(ThriftFamilyFactory.getInstance());
 
 context.start();
-Keyspace keyspace = context.getEntity();
+Keyspace keyspace = context.getClient();
 ```
 
 This example shows how to set up token aware with latency aware using a simple moving average to sort and score hosts within a partition.  (Note, SmaLatencyScoreStrategyImpl will be redone soon to not depend on the config object)  You will likely want to experiment with these values for your specific use case.  Depending on the type of operations you perform there may be huge variance in the latency so you may want to increase the latency aware window size to smooth out the averages.

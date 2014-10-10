@@ -18,10 +18,12 @@ Optional artifacts
 
 h2. Building Astyanax from source
 
+```
 git clone git@github.com:Netflix/astyanax.git
 cd astyanax
 ./gradlew build
- 
+```
+
 h2. Initializing Astyanax
 
 To start using Astyanax you must first create a context that captures the connection pool, API and monitoring for your Cassandra client. Default implementations for these components are provided, but you can provide your own. Configuration and monitoring are some of the components that you will most likely want to implement to bind to your company's specific implementations.  

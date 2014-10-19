@@ -57,9 +57,9 @@ cqlsh:astyanaxunittests>
                                        .withColumnRange(0, 9, false, 4)
                                        .autoPaginate(true);				   							   
 				   
-OperationResult<ColumnList<Integer>> result =  query.execute();
+OperationResult<ColumnList<Integer>> result;
 		     
-while (!result.getResult().isEmpty()) {
+while (!(result = query.execute()).getResult().isEmpty()) {
         System.out.println("\nNEXT PAGE \n");
 	for (Column<Integer> col : result.getResult()) {
 	   System.out.println(col.getName() + " " + col.getIntegerValue());
@@ -76,9 +76,9 @@ while (!result.getResult().isEmpty()) {
                                        .withColumnRange(9, 0, true, 4)
                                        .autoPaginate(true);				   							   
 				   
-OperationResult<ColumnList<Integer>> result =  query.execute();
+OperationResult<ColumnList<Integer>> result;
 		     
-while (!result.getResult().isEmpty()) {
+while (!(result = query.execute()).getResult().isEmpty()) {
         System.out.println("\nNEXT PAGE \n");
 	for (Column<Integer> col : result.getResult()) {
 	   System.out.println(col.getName() + " " + col.getIntegerValue());

@@ -29,7 +29,7 @@
 				.build())
 		.buildKeyspace(CqlFamilyFactory.getInstance());
 
-                 context.start();
+                context.start();
 		
 		Keyspace keyspace = context.getClient();
 	

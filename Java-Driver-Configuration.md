@@ -28,6 +28,8 @@
 				new JavaDriverConfigBuilder()
 				.build())
 		.buildKeyspace(CqlFamilyFactory.getInstance());
+
+                 context.start();
 		
 		Keyspace keyspace = context.getClient();
 	

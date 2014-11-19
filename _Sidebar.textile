@@ -3,6 +3,7 @@
 * [[Features]]
 * [[Monitoring]]
 * [[Thread Safety]]
+* [[Timeouts]]
 * Recipes
 ** [[Distributed-Row-Lock]]
 ** [[Uniqueness-Constraint]]

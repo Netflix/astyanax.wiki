@@ -2,6 +2,7 @@ Astyanax uses a versioning scheme that is internal to Netflix and does not match
 
 |Astyanax | Cassandra| 
 |---------|----------|
+| 2.0.x | 1.2 - 2.0|
 | 1.56.26 ... 1.56.34 | 1.1 - 1.2|
 | 1.0.4 ... 1.56.25  | 1.1 |
 | 1.0.0 ... 1.0.3 | 1.0.8 |

@@ -1,3 +1,13 @@
+h2. Deprecation
+
+Astyanax has been "retired":https://medium.com/netflix-techblog/astyanax-retiring-an-old-friend-6cca1de9ac4 and is no longer under active development but may receive dependency updates to ease migration away from Astyanax.
+
+Instead of Astyanax please consider "DataStax Java Driver for Apache Cassandra":https://github.com/datastax/java-driver which is under active development and encapsulates a lot of lessons learned from Astyanax. Since the DataStax driver supports only CQL protocol (because Apache Cassandra 4.x will drop the Thrift protocol), you'll have to update all of your Thrift-based queries to CQL queries.
+
+You have the option to continue accessing legacy column families via the CQL "with compact storage" option. However in most (all?) use cases the legacy compact storage option actually takes more space than the new default CQL storage option, so you're really better off also migrating your data to the new default storage option.
+
+h2. Overview
+
 Astyanax is a Java Cassandra client library.  Astyanax was the son of Hector in Greek mythology.  As such, Astyanax is a refactoring of Hector into a cleaner abstraction for the connection manager and a simpler API.
 
 Please subscribe to this mailing list for any Astyanax related discussions, "Mailing List":https://groups.google.com/group/astyanax-cassandra-client
